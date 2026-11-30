@@ -1,1 +1,92 @@
-# Computer-Vision-Can-vs-Bottle-Sorter-
+# Title, Tagline & Hero GIF
+
+*Project name, a one-sentence description of what it does, and a GIF or short video of the system working, all visible without scrolling.*
+
+## Credit Line & Team
+
+*The required credit line, plus the Team & Contributions table.*
+
+| Team Member | Role | Contributions |
+| --- | --- | --- |
+| | | |
+| | | |
+
+## Table of Contents
+
+- [Overview & Motivation](#overview--motivation)
+- [Demo](#demo)
+- [System Architecture](#system-architecture)
+- [Hardware](#hardware)
+- [Software & Libraries](#software--libraries)
+- [Installation](#installation)
+- [Usage / How to Run](#usage--how-to-run)
+- [Technical Approach](#technical-approach)
+- [Results & Evaluation](#results--evaluation)
+- [Limitations, Ethics & Future Work](#limitations-ethics--future-work)
+- [Repository Structure](#repository-structure)
+- [Acknowledgments & References](#acknowledgments--references)
+- [AI-Use Disclosure](#ai-use-disclosure)
+- [License](#license)
+
+## Overview & Motivation
+
+*The problem, why it matters (industry or research), key features, and which course modules (M1–M6) the project integrates (at least two).*
+
+## Demo
+
+*Two or more GIFs or short clips of the system running, plus a link to a full demo video (YouTube unlisted, Stream, or similar).*
+
+## System Architecture
+
+*A block diagram or flowchart showing data flow: sensors → processing/AI model → decision → actuation. If you use ROS 2, list the nodes and topics.*
+
+## Hardware
+
+*Bill of materials (Jetson Orin Nano kit parts plus any additional hardware), photos of the robot or setup, wiring notes, and CAD/3D-print files or links.*
+
+## Software & Libraries
+
+*A table of every library or framework used, with version and purpose. Include JetPack, OS, Python, and ROS 2 distribution versions.*
+
+| Library / Framework | Version | Purpose |
+| --- | --- | --- |
+| JetPack | | |
+| OS | | |
+| Python | | |
+| ROS 2 | | |
+
+## Installation
+
+*Step-by-step, copy-paste commands in code blocks, from a fresh Jetson to a ready environment. Include how to obtain model weights and datasets.*
+
+## Usage / How to Run
+
+*Exact commands to launch the system, expected output (screenshot or GIF), and how to stop it safely.*
+
+## Technical Approach
+
+*Your report: model choice, dataset (source, size, labeling, splits), training procedure, edge deployment and optimization (e.g., TensorRT, FP16), control or navigation logic, key design decisions and alternatives you tried.*
+
+## Results & Evaluation
+
+*Quantitative results against the success criteria you set in Milestone 1 (e.g., accuracy, precision/recall, FPS or latency on the Jetson, task success rate over N trials), with tables or plots.*
+
+## Limitations, Ethics & Future Work
+
+*Known failure cases, dataset bias, privacy or safety considerations (Module 3), and what you would do next.*
+
+## Repository Structure
+
+*A short folder tree explaining what lives where.*
+
+## Acknowledgments & References
+
+*Credit for third-party code, pretrained models, datasets, tutorials, and NVIDIA Teaching Kit materials you built on. Link papers and repositories you used.*
+
+## AI-Use Disclosure
+
+*Which AI tools you used and for what, plus links to the flowcharts of AI-assisted code (as required since Milestone 2).*
+
+## License
+
+*Name of the license, with a LICENSE file in the repository root.*
