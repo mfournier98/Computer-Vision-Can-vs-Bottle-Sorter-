@@ -1,15 +1,17 @@
-# Title, Tagline & Hero GIF
+# Computer Vision Can vs. Bottle Sorter - MF
 
 *Project name, a one-sentence description of what it does, and a GIF or short video of the system working, all visible without scrolling.*
 
 ## Credit Line & Team
-
-*The required credit line, plus the Team & Contributions table.*
+Developed by Maeve MacAuley, Matthew Fournier, and Darrian Michalides as the final project for
+ME/EE 5990: Edge AI and Robotics, University of Vermont, Fall 2026.
+Instructor: Dr. Alireza Fath.
 
 | Team Member | Role | Contributions |
 | --- | --- | --- |
-| | | |
-| | | |
+| Maeve MacAuley | Mechanical Lead | Hardware integration and model training |
+| Matthew Fournier | System Lead | Mechanical design and model creation |
+| Darrian Michalides | Model Lead | Model creation and model training |
 
 ## Table of Contents
 
