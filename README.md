@@ -154,8 +154,22 @@ The system continuously repeats this process while displaying classification res
 
 
 ## Technical Approach - DM
+   
+   *Your report: model choice, dataset (source, size, labeling, splits), training procedure, edge deployment and optimization (e.g., TensorRT, FP16), control or navigation logic, key design decisions and alternatives you tried.*
 
-*Your report: model choice, dataset (source, size, labeling, splits), training procedure, edge deployment and optimization (e.g., TensorRT, FP16), control or navigation logic, key design decisions and alternatives you tried.*
+**Model.** Instead of building a neural network from scratch, we started with ResNet-18, a well-known convolutional neural network (CNN) that has already been trained on millions of everyday images. A CNN is the standard type of network for image recognition: it learns to pick out simple features like edges and shine first, then combines them into shapes and whole objects. We retrained ResNet-18's final layer so it only has to answer one question: is this a metal can or a plastic bottle? This works much better with a small dataset like ours, and the model is small enough to run on the Jetson Nano. Since our ramp only delivers one item at a time to the same spot, the model just has to identify the item, not find it in the image.
+
+**Dataset.** Our dataset has 146 photos, 73 of cans and 73 of bottles. Most were taken with our own camera on the actual sorting setup, using about 15 cans and 15 bottles placed in different positions and in different forms (crushed, not crushed, etc). We added a few photos from online for variety. To get more out of our photos, every image is randomly changed each time the model sees it: cropped, flipped, rotated, brightened or darkened, blurred, or partly covered. Over 15 rounds of training, this turned our 146 photos into about **2,190 different training images**. We tested the model on a separate set of 9 photos it had never seen: cans, bottles, and random objects that are neither. This proved a perfect success rate.
+
+**Training.** We trained the model in Google Colab using a free GPU. Training took 15 rounds (epochs) and only a few minutes. Once it was done, we saved the model file and copied it onto the Jetson.
+
+**Running on the Jetson.** The whole system runs on the Jetson, with no internet or cloud connection needed. The Jetson is constantly taking pictures and running each one through the CNN, since the model runs faster than the frame rate of the camera. Once a frame gives at least **60% confidence**, the Jetson turns the servo arm one way for metal and the other way for plastic. This is often fast enough that the decision is made before the can or bottle even reaches the arm. If no frame reaches 60% confidence, the item is treated as "neither." The arm doesn't move, the item stops at the bottom of the ramp, and a person removes it by hand.
+
+**Key design decisions.**
+- **Using a confidence cutoff for "neither"** instead of training a third category. The system can reject unfamiliar objects without us needing photos of every possible piece of trash.
+- **Taking training photos on the real setup** so the model learns the same camera angle, lighting, and background it sees when sorting.
+- **Randomly changing photos during training** to make up for having only about 20 physical objects to photograph.
+   
 
 ## Results & Evaluation - MF
 
