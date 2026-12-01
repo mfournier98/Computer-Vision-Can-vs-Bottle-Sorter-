@@ -40,7 +40,8 @@ Instructor: Dr. Alireza Fath.
 
 ## System Architecture - MF
 
-*A block diagram or flowchart showing data flow: sensors → processing/AI model → decision → actuation. If you use ROS 2, list the nodes and topics.*
+<img width="541" height="842" alt="image" src="https://github.com/user-attachments/assets/2fdc5072-7143-446d-a8cf-9c937dfc5cbb" />
+
 
 ## Hardware - MM
 
