@@ -64,7 +64,49 @@ Instructor: Dr. Alireza Fath.
 
 ## Usage / How to Run - MF
 
-*Exact commands to launch the system, expected output (screenshot or GIF), and how to stop it safely.*
+### Launch Instructions
+
+1. Power on the NVIDIA Jetson Orin Nano and connect the USB camera and servo motor.
+2. Open a terminal and launch Jupyterlab:
+
+   ```bash
+   sudo systemctl start jupyterlab
+   ```
+
+3. Open `recycling_sorter_exit_hold_v2.ipynb`.
+4. Run the notebook cells in order to initialize the hardware, load the trained AI model, and calibrate the sorting ramp.
+5. Ensure the sorting ramp is empty during calibration.
+6. Run the continuous sorting cell to begin operation.
+
+### Expected Output
+
+The system displays a live camera feed and monitors the sorting ramp for incoming recyclable objects. When an object is detected, the trained AI model generates a classification and confidence score. If the confidence score exceeds the predetermined threshold, the servo moves to the corresponding sorting position.
+
+| Classification | Servo Angle | Action |
+|---|---:|---|
+| Metal | 45° | Directs object into the metal bin |
+| Plastic | 135° | Directs object into the plastic bin |
+| Empty | 90° | Returns to the neutral position |
+
+The system continuously repeats this process while displaying classification results and system status.
+
+**System Demonstration:**
+
+*Insert screenshot or GIF of the recycling sorter operating here.*
+
+### Safe Shutdown
+
+1. Stop placing objects into the sorting system.
+2. Allow the current sorting cycle to finish.
+3. Select **Kernel → Interrupt Kernel** in Jupyterlab or type ii to end the kernal.
+4. Verify that the servo returns to its neutral position of 90°.
+5. Run the camera cleanup cell to release the camera.
+6. Shut down the Jetson using the following terminal command:
+
+   ```bash
+   sudo shutdown -h now
+   ```
+
 
 ## Technical Approach - DM
 
