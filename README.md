@@ -1,6 +1,6 @@
 # Computer Vision Can vs. Bottle Sorter - MF
 
-*Project name, a one-sentence description of what it does, and a GIF or short video of the system working, all visible without scrolling.*
+AI-Powered Recycling Sorter: An automated recycling system that uses computer vision and edge AI to identify metal cans and plastic bottles in real time and sort them into their respective collection bins using a servo-actuated mechanism.
 
 ## Credit Line & Team
 Developed by Maeve MacAuley, Matthew Fournier, and Darrian Michalides as the final project for
