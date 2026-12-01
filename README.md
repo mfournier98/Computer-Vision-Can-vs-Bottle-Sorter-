@@ -34,6 +34,11 @@ Instructor: Dr. Alireza Fath.
 
 *The problem, why it matters (industry or research), key features, and which course modules (M1–M6) the project integrates (at least two).*
 
+Our project addresses the recycling industry's need for better sorting, which produces cleaner recycling. Recycling facilities use some automated mechanical systems to sort material, but they also rely on workers who stand beside the line and pick out specific materials by eye. These workers have to reach in, grab the right items, and manually sort them or remove contaminants. The job is difficult to fill and unpleasant to work.
+
+With edge AI, a camera can replace the worker's eyes and mechanical arms can replace their hands. This produces higher-quality recycling that benefits the environment and frees up human labor for other tasks. It can also lower the cost of recycling and make recycling processes more widely available. The key features of this project are a high-mounted camera that feeds images to a neural network running on a Jetson, and a servo-actuated mechanical arm at the base of the ramp that sorts the materials.
+
+This project draws on several course modules, particularly **Module 2: Vision Deep Neural Networks** and **Module 4: Autonomous Robotics**. It relies on a neural network our team created and trained on bottles and cans. A product used by recycling plants would rely on a similar but more robust system that can target whichever materials the plant needs. Our system uses a simple servo as a proof of concept for sorting. A product deployed at recycling plants would use an autonomous robotic arm that can grab or redirect specific materials.
 ## Demo - MF
 
 *Two or more GIFs or short clips of the system running, plus a link to a full demo video (YouTube unlisted, Stream, or similar).*
