@@ -74,12 +74,34 @@ The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification an
 
 *A table of every library or framework used, with version and purpose. Include JetPack, OS, Python, and ROS 2 distribution versions.*
 
+The model is **trained in Google Colab** and **runs on the Jetson**. The two environments are listed separately: you only need the Jetson libraries to run the sorter.
+
+### On the Jetson (required to run the system)
+
 | Library / Framework | Version | Purpose |
 | --- | --- | --- |
-| JetPack | | |
-| OS | | |
-| Python | | |
-| ROS 2 | | |
+| JetPack (L4T) | 4.6.1 (L4T R32.7.1) | Jetson board support package: CUDA, cuDNN, TensorRT, drivers |
+| OS | Ubuntu 18.04 LTS (aarch64) | Jetson operating system |
+| Python | 3.6.9 | Runs the classification and sorting script |
+| CUDA / cuDNN | 10.2 / 8.2.1 | GPU acceleration for inference (included with JetPack) |
+| ROS 2 | Not used | Not needed; the camera, model, and servo all run in one Python script |
+| PyTorch | _[version]_ | Loads the trained model weights and runs inference |
+| torchvision | _[version]_ | Model architecture and image transforms (must match training) |
+| OpenCV | _[version]_ | Camera capture and image preprocessing |
+| NumPy | _[version]_ | Image array handling |
+| Jetson.GPIO | _[version]_ | PWM signal on header pin 32 to drive the sorting servo |
+
+### In Google Colab (used only to train the model)
+
+| Library / Framework | Version | Purpose |
+| --- | --- | --- |
+| Python | 3.13.16 | Colab runtime (T4 GPU) |
+| PyTorch | 2.14.1 (CUDA 13.0) | Building, training, and saving the neural network (`torch.nn`, `DataLoader`) |
+| torchvision | 0.29.1 (CUDA 13.0) | Pretrained model backbone (`models`), image loading (`datasets.ImageFolder`), and data augmentation (`transforms`) |
+| scikit-learn | 1.6.1 | Train/validation split (`train_test_split`) and evaluation (`classification_report`, `confusion_matrix`) |
+| NumPy | 2.4.6 | Array handling and random seeding |
+| Matplotlib | 3.10.0 | Training curves and confusion-matrix plots |
+| Python standard library | — | `os`, `shutil`, `subprocess`, `json`, `random`: file handling, unzipping the dataset, saving class labels |
 
 ## Installation - MM
 
