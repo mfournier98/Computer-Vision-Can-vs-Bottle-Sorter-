@@ -2,6 +2,9 @@
 
 AI-Powered Recycling Sorter: An automated recycling system that uses computer vision and edge AI to identify metal cans and plastic bottles in real time and sort them into their respective collection bins using a servo-actuated mechanism.
 
+<img width="320" height="240" alt="GIF 1 (1)" src="https://github.com/user-attachments/assets/d8191e20-bd9d-49f7-824f-c13773150371" />
+
+
 ## Credit Line & Team
 Developed by Maeve MacAuley, Matthew Fournier, and Darrian Michalides as the final project for
 ME/EE 5990: Edge AI and Robotics, University of Vermont, Fall 2026.
