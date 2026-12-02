@@ -271,6 +271,28 @@ The system continuously repeats this process while displaying classification res
 ## Limitations, Ethics & Future Work  - MM
 
 *Known failure cases, dataset bias, privacy or safety considerations (Module 3), and what you would do next.*
+### Current Limitations
+- Limited object classes: The model was designed to distinguish aluminum cans from plastic bottles rather than identify all recyclable materials. Preliminary testing showed that a glass bottle could be incorrectly classified as plastic because of its similar shape. A confidence threshold alone cannot guarantee rejection of unknown objects.
+- Controlled operating conditions: The current system is designed for individual items placed on a fixed platform. Changes in lighting, shadows, glare, camera position, overlapping objects or unfamiliar packaging may affect classification and sorting performance.
+- Dataset size and diversity: The dataset included photographs of approximately 10 different cans and 10 different bottles, taken from multiple angles and in different conditions. Original internet images and augmentation expanded the training collection to nearly 1,000 images, but these do not represent 1,000 independent objects. The notebook uses an image-level validation split, which may overestimate performance if images of the same object appear in both training and validation sets.
+- Mechanical constraints: Sorting relies on gravity, ramp angle, friction, the shape and weight of the object, and the torque of the servo. A correctly classified item may still jam, fail to slide off the platform or enter the wrong collection area.
+
+### Ethics, Privacy, & Safety
+This project demonstrates how edge AI can support recycling by automating a repetitive sorting task. However, incorrect classifications can contaminate recycling streams, and visual appearance is not a reliable indicator of an object's material composition in every case. A system intended for practical use should reject uncertain or unsupported items rather than automatically assign them to a bin.
+
+Dataset bias is also important. Training primarily on a limited selection of beverage containers may favor certain brands, colors, shapes and levels of deformation. Testing on different packaging and using object-level train/test splits would improve the reliability of the evaluation.
+
+The sorter performs inference locally on the Jetson, reducing the need to transmit camera footage to external services. The camera should be directed only at the sorting platform, and any released images should be checked for people, identifying details and redistribution rights. 
+
+From a mechanical safety standpoint, the servo-driven arm creates potential pinch points. The system should be operated under supervision, with hands kept clear of the moving arm, the wiring insulated and secured, and power disconnected before maintenance or clearing jams. A physical emergency stop and protective guard would be appropriate for further development.
+
+### Future Work
+- Expand the dataset to include more independent objects, brands, sizes, lighting conditions and degrees of crushing.
+- Introduce an explicit unknown-object rejection mechanism and investigate additional classes such as glass, paper and cardboard.
+- Separate training, validation and test sets by physical object and evaluate the classifier on a larger, independent test set.
+- Conduct repeated end-to-end sorting trials and report classification accuracy, precision, recall, inference latency, sorting success rate and throughput.
+- Refine the platform angle, arm geometry and servo timing to reduce jams and improve consistency. Add an exit sensor or feedback mechanism to confirm an item has cleared the platform.
+- Add physical guarding, an emergency stop and a safe response to unknown objects or mechanical faults.
 
 ## Repository Structure - MM
 
