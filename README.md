@@ -140,9 +140,65 @@ The model is **trained in Google Colab** and **runs on the Jetson**. The two env
 | Matplotlib | 3.10.0 | Training curves and confusion-matrix plots |
 | Python standard library | — | `os`, `shutil`, `subprocess`, `json`, `random`: file handling, unzipping the dataset, saving class labels |
 
-## Installation - MM
-
+## Installation - MM *EDIT THIS!*
 *Step-by-step, copy-paste commands in code blocks, from a fresh Jetson to a ready environment. Include how to obtain model weights and datasets.*
+
+### 1. Set Up the NVIDIA Jetson Orin Nano
+
+Follow the official [NVIDIA Jetson Orin Nano Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html) to configure the Jetson and install JetPack.
+
+Connect the USB webcam and wire the servo motor according to the instructions provided in the [Hardware](#hardware) section.
+
+### 2. Download the Project Files
+
+Clone this GitHub repository onto the Jetson:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd YOUR_REPOSITORY_NAME
+```
+
+Alternatively, download the repository by selecting **Code → Download ZIP** at the top of this GitHub page and extract the files onto the Jetson.
+
+The project is implemented using Jupyter notebooks. The primary notebooks are:
+*CHECK THIS!*
+| Notebook | Purpose |
+| --- | --- |
+| `bottle_classifier_colab.ipynb` | Model training and evaluation using Google Colab |
+| `recycling_sorter_exit_hold_v2.ipynb` | Real-time image classification and servo control on the Jetson |
+
+### 3. Install Dependencies
+
+Install the required Python libraries listed in the [Software & Libraries](#software--libraries) section.
+
+```bash
+python3 -m pip install -r requirements.txt
+```
+
+PyTorch and torchvision must be compatible with the installed JetPack version. Refer to the [NVIDIA PyTorch Installation Guide](https://docs.nvidia.com/deeplearning/frameworks/install-pytorch-jetson-platform/) for installation instructions.
+
+### 4. Obtain the Model and Dataset
+
+The trained model weights and associated files are available in the [models directory](models/).
+
+The training dataset can be obtained from the [data directory](data/) or recreated by collecting images of aluminum cans and plastic bottles using the webcam and sorting platform.
+
+Users who wish to retrain or modify the classification model can open `bottle_classifier_colab.ipynb` in [Google Colab](https://colab.research.google.com/) and execute the notebook cells sequentially.
+
+Retraining is not necessary if using the provided trained model.
+
+### 5. Launch JupyterLab
+
+On the Jetson, start JupyterLab:
+
+```bash
+sudo systemctl start jupyterlab
+```
+
+Open `recycling_sorter_exit_hold_v2.ipynb` in JupyterLab.
+
+The system is now ready for initialization. Follow the instructions in the [Usage / How to Run](#usage--how-to-run) section to calibrate and operate the recycling sorter.
+
 
 ## Usage / How to Run - MF
 
