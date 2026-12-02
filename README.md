@@ -312,6 +312,7 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 
 ## License - MM
 *Name of the license, with a LICENSE file in the repository root.*
+
 The project code is released under the MIT License. This license permits use, modification and redistribution of the code, provided the original copyright and license notices are retained. The software is provided as-is, without warranty.
 
 Third-party libraries, pretrained model weights, datasets and teaching materials remain subject to their respective licenses and terms of use. Only materials that the team has permission to distribute are included in the public release. The licensing of the trained model weights and hardware design files is documented separately where applicable.
