@@ -53,20 +53,28 @@ The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification an
 ### Bill of Materials
 | Component | Quantity | Purpose |
 | --- | ---: | --- |
-| NVIDIA Jetson Orin Nano Developer Kit (module, carrier board, cooling fan and heatsink) | 1 | Runs the vision model and controls the servo |
+| NVIDIA Jetson Orin Nano Developer Kit | 1 | Runs the vision model and controls the servo |
 | Jetson power supply | 1 | Powers the Jetson independently of the servo |
-| Boot storage (microSD or NVMe, as configured) | 1 | Stores JetPack, code and model files |
-| USB webcam | 1 | Captures images of the sorting platform |
-| Positional servo motor | 1 | Rotates the sorting arm between three positions |
-| L298N motor driver module | 1 | Provides the 5 V supply connection in the original prototype wiring |
+| Logitech USB webcam | 1 | Captures images of the sorting platform |
+| SG90 micro servo motor | 1 | Rotates the sorting arm between three positions |
+| L298N motor driver module | 1 | Provides the 5 V supply connection |
 | Battery pack | 1 | Supplies the external servo power circuit |
 | Breadboard | 1 | Provides shared ground and wiring connections |
 | Jumper wires | As needed | Connect the Jetson, servo and power circuit |
 | Laser-cut wood base, sidewalls and overhead camera mount | 1 assembly | Supports the recycling items and positions the camera |
-| PLA sorting arm and servo mounting bracket | 1 each | Directs objects and secures the servo beneath the platform |
-| 3D-printed support legs | As needed | Hold the platform at an incline |
+| 3D-printed PLA sorting arm| 1 | Directs objects|
+| 3D-printed PLA servo mounting bracket | 1 | Secures the servo beneath the platform |
+| 3D-printed PLA camera mounting bracket | 1 | Secures the overhead camera mount above the platform |
+| 3D-printed support legs | 2 | Hold the platform at an incline |
 | Mounting screws and hardware | As needed | Secure the servo and assembly |
-| Collection bins or containers | 2 | Collect sorted aluminum cans and plastic bottles |
+| Hot glue and painters tape | As needed | Secure the servo and assembly |
+
+*Need to check if we have legs. Need CAD files. Check screws. Add big post thing. *
+
+### Mechanical Assembly
+The base, sidewalls and overhead camera mount were designed in SolidWorks and laser-cut from wood. The sidewalls constrain the objects to the camera's field of view and guide them toward the sorting arm. The arm and servo bracket were 3D-printed from PLA. The servo is mounted under the base, with its output shaft passing through the platform and connecting to the arm. The arm rotates 45° in either direction from its neutral position, opening one path while blocking the other.
+
+*Figure 2: SolidWorks assembly showing the camera mount, base, sidewalls and actuated arm.*
 
 *Bill of materials (Jetson Orin Nano kit parts plus any additional hardware), photos of the robot or setup, wiring notes, and CAD/3D-print files or links.*
 
