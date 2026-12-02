@@ -2,7 +2,9 @@
 
 AI-Powered Recycling Sorter: An automated recycling system that uses computer vision and edge AI to identify metal cans and plastic bottles in real time and sort them into their respective collection bins using a servo-actuated mechanism.
 
-<img width="320" height="240" alt="GIF 1 (1)" src="https://github.com/user-attachments/assets/d8191e20-bd9d-49f7-824f-c13773150371" />
+<p align="center">
+  <img width="420" height="340" alt="GIF 1 (1)" src="https://github.com/user-attachments/assets/d8191e20-bd9d-49f7-824f-c13773150371" />
+</p>
 
 
 ## Credit Line & Team
@@ -43,13 +45,23 @@ With edge AI, a camera can replace the worker's eyes and mechanical arms can rep
 
 This project draws on several course modules, particularly **Module 2: Vision Deep Neural Networks** and **Module 4: Autonomous Robotics**. It relies on a neural network our team created and trained on bottles and cans. A product used by recycling plants would rely on a similar but more robust system that can target whichever materials the plant needs. Our system uses a simple servo as a proof of concept for sorting. A product deployed at recycling plants would use an autonomous robotic arm that can grab or redirect specific materials.
 ## Demo - MF
+<p align="center">
+  <img width="420" height="340" alt="GIF 2 (1)" src="https://github.com/user-attachments/assets/10dd941b-684e-4128-be64-82c17bd7447c" />
+  <img width="420" height="340" alt="GIF 4" src="https://github.com/user-attachments/assets/2b88e40f-e0c0-4d15-830a-b3f801c7c2d1" />
 
-*Two or more GIFs or short clips of the system running, plus a link to a full demo video (YouTube unlisted, Stream, or similar).*
+</p>
+
+
+Link to full demo video with project explanation:
+```
+https://drive.google.com/file/d/1Z0MDnS_8vyau_BDHRUOL6N-i74xU6LeT/view?usp=sharing
+```
+
 
 ## System Architecture - MF
-
-<img width="541" height="842" alt="image" src="https://github.com/user-attachments/assets/2fdc5072-7143-446d-a8cf-9c937dfc5cbb" />
-
+<p align="center">
+  <img width="541" height="842" alt="image" src="https://github.com/user-attachments/assets/2fdc5072-7143-446d-a8cf-9c937dfc5cbb" />
+</p>
 
 ## Hardware - MM
 The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification and servo control. A USB webcam mounted above the sorting platform captures images of incoming recyclables. A single servo beneath the platform rotates a 3D-printed arm to direct aluminum cans and plastic bottles into separate collection areas. The inclined platform uses gravity to move items through the sorting system.
@@ -232,8 +244,9 @@ The system displays a live camera feed and monitors the sorting ramp for incomin
 The system continuously repeats this process while displaying classification results and system status.
 
 **System Demonstration:**
-
-*Insert screenshot or GIF of the recycling sorter operating here.*
+<p align="center">
+<img width="420" height="340" alt="GIF 3" src="https://github.com/user-attachments/assets/a26f5f34-e70c-4f4c-88a9-9149957357fb" />
+</p>
 
 ### Safe Shutdown
 
