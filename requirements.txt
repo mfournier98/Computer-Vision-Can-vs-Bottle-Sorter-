@@ -1,23 +1,25 @@
 # AI-Powered Recycling Sorter
-# NVIDIA Jetson Orin Nano
 # ME/EE 5990 - Edge AI and Robotics
-#
-# Target environment:
-# JetPack 7.2.1
-# Ubuntu 24.04
-# Python 3.12.3
-# System CUDA 13.2
+# University of Vermont, Fall 2026
 
-# Core Python dependencies
+# Tested system environment:
+# NVIDIA Jetson Orin Nano
+# JetPack 7.2.1-b49
+# Jetson Linux 39.2.1
+# Ubuntu 24.04.5 LTS
+# Python 3.12.3
+# CUDA Toolkit 13.2.86
+
+# Python dependencies
 numpy==1.26.4
 Jetson.GPIO==2.1.13
 ipython==9.17.1
 jupyterlab==4.6.3
 ipykernel==7.3.0
 
-# Jetson-specific dependencies (installed separately)
+# Platform-specific dependencies installed separately:
 # torch==2.14.1+cu130
 # torchvision==0.29.2+cu132
 # OpenCV==4.15.0-dev
-#
-# See README.md for installation instructions.
+
+# See README.md for platform-specific installation instructions.
