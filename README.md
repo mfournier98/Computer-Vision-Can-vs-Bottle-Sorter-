@@ -161,8 +161,6 @@ The model is **trained in Google Colab** and **runs on the Jetson**. The two env
 ## Installation - MM
 *Step-by-step, copy-paste commands in code blocks, from a fresh Jetson to a ready environment. Include how to obtain model weights and datasets.*
 
-## Installation
-
 ### 1. Set Up the NVIDIA Jetson Orin Nano
 
 Follow the official [NVIDIA Jetson Orin Nano Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html) to complete the initial setup of the Jetson.
@@ -184,38 +182,50 @@ sudo reboot
 
 ### 2. Configure the Python Environment
 
-Create and activate a Python virtual environment called `edgeai`. The `--system-site-packages` option allows the environment to access compatible libraries installed at the system level.
+Create and activate a Python virtual environment named `edgeai`:
 
 ```bash
-sudo apt install -y python3-venv python3-pip python3-opencv git v4l-utils
+sudo apt install -y python3-venv python3-pip python3-opencv v4l-utils
 
-mkdir -p ~/ME5990
-python3 -m venv --system-site-packages ~/ME5990/edgeai
-source ~/ME5990/edgeai/bin/activate
+python3 -m venv --system-site-packages ~/edgeai
+source ~/edgeai/bin/activate
 
 python -m pip install --upgrade pip setuptools wheel
-python -m pip install jupyterlab ipykernel numpy Jetson.GPIO
 ```
 
-If compatible versions of PyTorch and torchvision are not already installed, install them for CUDA 13.2:
+From the root of the downloaded repository, install the required Python dependencies:
 
 ```bash
-python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+python -m pip install -r requirements.txt
 ```
+
+Install the versions of PyTorch and torchvision used during project development:
+
+```bash
+python -m pip install "torch==2.14.1+cu130" "torchvision==0.29.2+cu132" \
+    --extra-index-url https://download.pytorch.org/whl/cu130 \
+    --extra-index-url https://download.pytorch.org/whl/cu132
+```
+
+The project was developed using OpenCV 4.15.0-dev, built from source as part of the ME/EE 5990 course environment.
 
 Register the virtual environment as a Jupyter kernel:
 
 ```bash
-python -m ipykernel install --user --name=edgeai --display-name="ME5990 Edge AI"
+python -m ipykernel install --user --name=edgeai --display-name="Recycling Sorter"
 ```
 
-Verify that the required libraries are available:
+Verify the installation and GPU availability:
 
 ```bash
-python -c "import cv2, numpy, torch, torchvision; print('CUDA available:', torch.cuda.is_available())"
+python -c "import torch, torchvision, cv2; print('CUDA available:', torch.cuda.is_available())"
 ```
 
-Refer to the [NVIDIA Jetson.GPIO documentation](https://github.com/NVIDIA/jetson-gpio) to configure GPIO permissions for the current user.
+The expected output is:
+
+```text
+CUDA available: True
+```
 
 ### 3. Configure the Camera and Servo Motor
 
