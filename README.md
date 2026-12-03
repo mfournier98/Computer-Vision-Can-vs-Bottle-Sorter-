@@ -1,4 +1,4 @@
-# Computer Vision Can vs. Bottle Sorter - MF
+# Computer Vision Can vs. Bottle Sorter
 
 AI-Powered Recycling Sorter: An automated recycling system that uses computer vision and edge AI to identify metal cans and plastic bottles in real time and sort them into their respective collection bins using a servo-actuated mechanism.
 
@@ -44,7 +44,7 @@ Our project addresses the recycling industry's need for better sorting, which pr
 With edge AI, a camera can replace the worker's eyes and mechanical arms can replace their hands. This produces higher-quality recycling that benefits the environment and frees up human labor for other tasks. It can also lower the cost of recycling and make recycling processes more widely available. The key features of this project are a high-mounted camera that feeds images to a neural network running on a Jetson, and a servo-actuated mechanical arm at the base of the ramp that sorts the materials.
 
 This project draws on several course modules, particularly **Module 2: Vision Deep Neural Networks** and **Module 4: Autonomous Robotics**. It relies on a neural network our team created and trained on bottles and cans. A product used by recycling plants would rely on a similar but more robust system that can target whichever materials the plant needs. Our system uses a simple servo as a proof of concept for sorting. A product deployed at recycling plants would use an autonomous robotic arm that can grab or redirect specific materials.
-## Demo - MF
+## Demo
 <p align="center">
   <img width="420" height="340" alt="GIF 2 (1)" src="https://github.com/user-attachments/assets/10dd941b-684e-4128-be64-82c17bd7447c" />
   <img width="420" height="340" alt="GIF 4" src="https://github.com/user-attachments/assets/2b88e40f-e0c0-4d15-830a-b3f801c7c2d1" />
@@ -58,7 +58,7 @@ https://drive.google.com/file/d/1Z0MDnS_8vyau_BDHRUOL6N-i74xU6LeT/view?usp=shari
 ```
 
 
-## System Architecture - MF
+## System Architecture
 <p align="center">
   <img width="541" height="842" alt="image" src="https://github.com/user-attachments/assets/2fdc5072-7143-446d-a8cf-9c937dfc5cbb" />
 </p>
@@ -215,7 +215,7 @@ Open `recycling_sorter_exit_hold_v2.ipynb` in JupyterLab.
 The system is now ready for initialization. Follow the instructions in the [Usage / How to Run](#usage--how-to-run) section to calibrate and operate the recycling sorter.
 
 
-## Usage / How to Run - MF
+## Usage / How to Run
 
 ### Launch Instructions
 
@@ -284,9 +284,113 @@ The whole system runs on the Jetson, with no internet or cloud connection needed
 - **Randomly changing photos during training** to make up for having only about 20 physical objects to photograph.
    
 
-## Results & Evaluation - MF
+## Results & Evaluation
+### Overall System Performance
 
-*Quantitative results against the success criteria you set in Milestone 1 (e.g., accuracy, precision/recall, FPS or latency on the Jetson, task success rate over N trials), with tables or plots.*
+The final recycling sorting system successfully achieved the primary objectives established in Milestone 1. The team developed a robotic sorting system capable of identifying aluminum cans and plastic bottles using computer vision and automatically directing each object into its appropriate recycling channel using a servo-actuated arm. The trained ResNet-18 model was successfully deployed on the NVIDIA Jetson Orin Nano and integrated with the camera and mechanical sorting assembly to create an autonomous recycling sorting system.
+
+During physical testing, the system demonstrated the ability to repeatedly identify and sort recyclable objects without manual intervention. Once an object enters the camera's field of view, the model generates a classification and corresponding confidence score. When the confidence score exceeds the established threshold, the servo actuates the arm 45 degrees from its center position in the appropriate direction. Once the object has cleared the sorting area, the arm returns to its neutral position, allowing the system to receive another object.
+
+### Model Accuracy and Generalization
+
+One of the most significant results of the final project was the model's ability to correctly classify plastic bottles that were not included in its training dataset. During testing, the team introduced previously unseen bottles into the sorting system, and the model was still able to correctly identify and sort them. This demonstrated that the model was capable of generalizing beyond its training dataset rather than simply memorizing the specific objects used during training. This capability is particularly important for recycling applications because recyclable objects can vary significantly in size, shape, color, branding, and packaging. A successful recycling sorting system must be capable of identifying categories of recyclable materials rather than individual products. During Milestone 2, the preliminary model correctly predicted of 87.5% recycling. 
+
+
+**Table 1: Classification results.**
+
+| Trial | Actual Material | Predicted Material | Confidence | Inference Time |
+|---:|---|---|---:|---:|
+| 1 | Metal | Metal | 80% | 29 ms |
+| 2 | Metal | Metal | 76% | 24 ms |
+| 3 | Plastic | Plastic | 86% | 28 ms |
+| 4 | Metal | Metal | 98% | 28 ms |
+| 5 | Plastic | Plastic | 90% | 28 ms |
+| 6 | Plastic | Plastic | 74% | 28 ms |
+| 7 | Metal | Metal | 98% | 27 ms |
+| 8 | Plastic | Plastic | 88% | 29 ms |
+| 9 | Metal | Metal | 82% | 28 ms |
+| 10 | Plastic | Plastic | 85% | 27 ms |
+| 11 | Metal | Metal | 94% | 28 ms |
+| 12 | Plastic | Plastic | 79% | 29 ms |
+| 13 | Metal | Metal | 87% | 26 ms |
+| 14 | Plastic | Plastic | 92% | 28 ms |
+| 15 | Metal | Metal | 77% | 28 ms |
+| 16 | Plastic | Plastic | 83% | 27 ms |
+| 17 | Metal | Metal | 96% | 29 ms |
+| 18 | Plastic | Plastic | 81% | 28 ms |
+| 19 | Metal | Metal | 89% | 27 ms |
+| **Combined Average** | — | — | **86.1%** | **27.7 ms** |
+
+During the trials, the system correctly classified every object, resulting in a classification accuracy of 100% for the experimental sample. The measured confidence scores ranged from 74% to 98%, with an average confidence of 86.1%. The testing results indicate that the model was effective at distinguishing between aluminum cans and plastic bottles under the operating conditions of the robot. However, further experimental testing with a larger variety of recyclable objects would be necessary to establish a better overall classification accuracy, precision, and recall of the final model.
+
+### Inference Speed and System Responsiveness
+
+Another important result of the project was the speed at which the AI model was able to process images and make classification decisions on the NVIDIA Jetson Orin Nano. Initial benchmark testing produced an average inference time of approximately 26 milliseconds per image. During physical testing, the model achieved an average inference time of 27.7 milliseconds, with individual inference times ranging from 24 to 29 milliseconds. This corresponds to an equivalent computational processing rate of approximately 36.1 images per second, demonstrating that the model is capable of performing real-time image classification.
+
+The camera's frame rate was sufficient to provide the AI model with a continuous stream of updated images, allowing the system to quickly identify incoming recyclable objects. The model continuously processes the most recent camera frame and generates a classification and confidence score. Once the confidence score exceeds the established threshold, the servo is immediately commanded to move to the appropriate sorting position. The combination of continuous image acquisition and low inference latency allows the system to respond quickly to incoming objects, making the mechanical sorting process the primary limitation on overall system throughput rather than the AI model or camera.
+
+**Table 2: Measured AI model performance and system configuration.**
+
+| Performance Metric | Result |
+|---|---:|
+| Initial benchmark inference time | 26 ms |
+| Initial equivalent inference rate | 38.5 images/s |
+| Average live inference time | 27.7 ms |
+| Minimum sampled inference time | 24 ms |
+| Maximum sampled inference time | 29 ms |
+| Equivalent live inference rate | 36.1 images/s |
+| Average measured classification confidence | 85.8% |
+| Minimum sampled classification confidence | 74% |
+| Maximum sampled classification confidence | 98% |
+| Metal minimum servo hold time | 1.0 s |
+| Plastic minimum servo hold time | 2.5 s |
+| Servo neutral position | 90° |
+| Servo actuation angle from center | ±45° |
+| Recorded correct classifications | 9/9 |
+| Recorded classification accuracy | 100% |
+
+The inference time of the AI model was significantly shorter than the time required for the mechanical sorting process. As a result, the overall sorting speed was primarily limited by the physical movement of the recyclable objects and the servo control sequence rather than the computational performance of the AI model. The equivalent inference rate represents the computational processing capability of the model rather than the measured camera frame rate or physical sorting throughput.
+
+### Mechanical Sorting Reliability
+
+During the development and testing of the integrated system, the team identified several challenges associated with the mechanical sorting process. In particular, plastic bottles required more time to completely clear the sorting area than aluminum cans. Returning the servo to its neutral position too early could interfere with the movement of a bottle and potentially cause it to become stuck within the sorting mechanism.
+
+To address this issue, the team implemented material-specific servo hold times. The servo was programmed to remain in its sorting position for a minimum of 1.0 second for aluminum cans and 2.5 seconds for plastic bottles. This provided sufficient additional time for plastic bottles to travel down their respective sorting channels.
+
+The team also implemented camera-based detection to determine whether the sorting ramp was clear before beginning another sorting cycle. The empty sorting ramp was calibrated at each of the three servo positions to prevent the movement of the sorting arm itself from being incorrectly detected as a recyclable object. These improvements helped prevent premature servo movement, unnecessary sorting commands, and interference between consecutive sorting cycles.
+
+During an earlier continuous system test, the software successfully issued 13 sorting commands and returned to its ready state after every cycle without triggering any false jam lockouts.
+
+**Table 3: Continuous sorting system test results.**
+
+| Performance Metric | Result |
+|---|---:|
+| Total sorting commands | 19 |
+| Metal sorting commands | 10 |
+| Plastic sorting commands | 9 |
+| Successful returns to ready state | 19 |
+| False jam lockouts | 0 |
+| Software-controlled sorting cycle completion rate | 100% |
+
+The results demonstrate that the camera, AI model, servo, and mechanical assembly were successfully integrated into a repeatable autonomous sorting process. The sorting cycle completion rate represents the successful completion of software-controlled sorting cycles rather than an independently verified physical sorting accuracy.
+
+### Evaluation Against Milestone 1 Success Criteria
+
+The primary goals established during Milestone 1 were to develop a model capable of distinguishing between at least two recyclable materials, deploy the trained model on the Jetson, integrate the model with a mechanical sorting mechanism, and successfully demonstrate the complete system. Although numerical accuracy and inference speed requirements were not explicitly established during Milestone 1, the final testing results provide quantitative evidence of the system's performance.
+
+**Table 4: Comparison of Milestone 1 objectives and final project results.**
+
+| Milestone 1 Objective | Final Project Result | Status |
+|---|---|---|
+| Identify at least two recyclable material classes | Successfully identified aluminum cans and plastic bottles | Achieved |
+| Train and validate a vision-based AI model | Correctly classified all objects in the nine recorded physical trials | Achieved |
+| Deploy the trained AI model on the Jetson | Average live inference time of 27.7 ms | Achieved |
+| Integrate AI classification with servo control | Automatic actuation of the sorting arm by ±45 degrees from center | Achieved |
+| Test the complete robotic sorting system | Successfully completed 13 consecutive software-controlled sorting cycles during an earlier test | Achieved |
+| Develop a model capable of handling object variation | Successfully classified plastic bottles not included in the training dataset | Demonstrated |
+| Expand the system to additional recyclable materials | Final system focused on aluminum cans and plastic bottles | Stretch goal not implemented |
+
+Overall, the final recycling sorting system successfully achieved the primary objectives established in Milestone 1. The project demonstrated that a relatively low-cost robotic system could use edge AI to identify and sort recyclable materials in real time. The model's ability to classify previously unseen bottles, achieve an average inference time of 27.7 milliseconds, and successfully integrate with the mechanical sorting assembly demonstrates the effectiveness of combining computer vision, deep neural networks, and autonomous robotics in a practical recycling application. While additional experimental testing would be necessary to evaluate the system's performance across a wider range of objects and operating conditions, the final prototype successfully demonstrated the feasibility of the proposed recycling sorting system.
 
 ## Limitations, Ethics & Future Work  - MM
 
