@@ -135,16 +135,19 @@ The model is **trained in Google Colab** and **runs on the Jetson**. The two env
 
 | Library / Framework | Version | Purpose |
 | --- | --- | --- |
-| JetPack (L4T) | 4.6.1 (L4T R32.7.1) | Jetson board support package: CUDA, cuDNN, TensorRT, drivers |
-| OS | Ubuntu 18.04 LTS (aarch64) | Jetson operating system |
-| Python | 3.6.9 | Runs the classification and sorting script |
-| CUDA / cuDNN | 10.2 / 8.2.1 | GPU acceleration for inference (included with JetPack) |
-| ROS 2 | Not used | Not needed; the camera, model, and servo all run in one Python script |
-| PyTorch | _[version]_ | Loads the trained model weights and runs inference |
-| torchvision | _[version]_ | Model architecture and image transforms (must match training) |
-| OpenCV | _[version]_ | Camera capture and image preprocessing |
-| NumPy | _[version]_ | Image array handling |
-| Jetson.GPIO | _[version]_ | PWM signal on header pin 32 to drive the sorting servo |
+| JetPack | 7.2.1 | NVIDIA Jetson software environment |
+| Jetson Linux (L4T) | 39.2.1 | System drivers and board support |
+| OS | Ubuntu 24.04 LTS | Operating system |
+| Python | 3.12.3 | Programming language |
+| CUDA | 13.2 | GPU acceleration |
+| PyTorch | 2.14.1+cu130 | Neural network inference |
+| torchvision | 0.29.2+cu132 | ResNet-18 architecture |
+| OpenCV | 4.15.0-dev | Camera capture and image processing |
+| NumPy | 1.26.4 | Numerical and image array operations |
+| Jetson.GPIO | 2.1.13 | Servo control through hardware PWM |
+| IPython | 9.17.1 | Live image and notebook output |
+| JupyterLab | 4.6.3 | Interactive notebook interface |
+| ipykernel | 7.3.0 | Jupyter Python execution environment |
 
 ### In Google Colab (used only to train the model)
 
