@@ -68,26 +68,29 @@ https://drive.google.com/file/d/1Z0MDnS_8vyau_BDHRUOL6N-i74xU6LeT/view?usp=shari
 ## Hardware - MM
 The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification and servo control. A USB webcam mounted above the sorting platform captures images of incoming recyclables. A single servo beneath the platform rotates a 3D-printed arm to direct aluminum cans and plastic bottles into separate collection areas. The inclined platform uses gravity to move items through the sorting system.
 ### Bill of Materials
-| Component | Quantity | Purpose |
-| --- | ---: | --- |
-| NVIDIA Jetson Orin Nano Developer Kit | 1 | Runs the vision model and controls the servo |
-| Jetson power supply | 1 | Powers the Jetson independently of the servo |
-| Logitech USB webcam | 1 | Captures images of the sorting platform |
-| SG90 micro servo motor | 1 | Rotates the sorting arm between three positions |
-| L298N motor driver module | 1 | Provides the 5 V supply connection |
-| Battery pack | 1 | Supplies the external servo power circuit |
-| Breadboard | 1 | Provides shared ground and wiring connections |
-| Jumper wires | As needed | Connect the Jetson, servo and power circuit |
-| Laser-cut wood base, sidewalls and overhead camera mount | 1 assembly | Supports the recycling items and positions the camera |
-| 3D-printed PLA sorting arm| 1 | Directs objects|
-| 3D-printed PLA servo mounting bracket | 1 | Secures the servo beneath the platform |
-| 3D-printed PLA camera mounting bracket | 1 | Secures the overhead camera mount above the platform |
-| 3D-printed support legs | 2 | Hold the platform at an incline |
-| Lead screw | 1 | Supports the laser cut overhead camera mount |
-| Mounting screws and hardware | As needed | Secure the servo and assembly |
-| Hot glue and painters tape | As needed | Secure the servo and assembly |
+| Component | Quantity | Purpose | Design Files |
+| --- | ---: | --- | --- |
+| NVIDIA Jetson Orin Nano Developer Kit | 1 | Runs the vision model and controls the servo | — |
+| Jetson power supply | 1 | Powers the Jetson independently of the servo | — |
+| Logitech USB webcam | 1 | Captures images of the sorting platform | — |
+| SG90 micro servo motor | 1 | Rotates the sorting arm between three positions | — |
+| L298N motor driver module | 1 | Provides the 5 V supply connection | — |
+| Battery pack | 1 | Supplies the external servo power circuit | — |
+| Breadboard | 1 | Provides shared ground and wiring connections | — |
+| Jumper wires | As needed | Connect the Jetson, servo, and power circuit | — |
+| Laser-cut wood base, sidewalls, and overhead camera mount | 1 assembly | Supports the recycling items and positions the camera | — |
+| 3D-printed PLA sorting arm | 1 | Directs objects into the appropriate collection area | [SolidWorks](hardware/bar.SLDPRT), [STL](hardware/bar.STL) |
+| 3D-printed PLA servo mounting bracket | 1 | Secures the servo beneath the platform | [SolidWorks](hardware/servo%20bracket.SLDPRT), [STL](hardware/servo%20bracket.STL) |
+| 3D-printed PLA camera mounting bracket | 1 | Secures the overhead camera mount above the platform | [SolidWorks](hardware/camera%20stand.SLDPRT), [STL](hardware/camera%20stand.STL) |
+| 3D-printed support legs | 2 | Hold the platform at an incline | LINK! |
+| 9.5" lead screw | 1 | Supports the laser-cut overhead camera mount | — |
+| Washer | 1 | Attaches the lead screw to the camera mount | — |
+| Mounting screws and hardware | As needed | Secure the servo and assembly | — |
+| Hot glue and painter's tape | As needed | Secure the servo and assembly | — |
 
-*Need to check if we have legs. Need CAD files. Check screws. Add big post thing. *
+All available mechanical design files can be found in the [hardware directory](hardware/). Original SolidWorks part files are provided to allow users to modify the design, while STL files are provided for direct use in 3D-printing slicer software.
+
+*Need to check if we have legs.. Check screws. *
 
 ### Mechanical Assembly
 The base, sidewalls and overhead camera mount were designed in SolidWorks and laser-cut from wood. The sidewalls constrain the objects to the camera's field of view and guide them toward the sorting arm. The arm and servo bracket were 3D-printed from PLA. The servo is mounted under the base, with its output shaft passing through the platform and connecting to the arm. The arm rotates 45° in either direction from its neutral position, opening one path while blocking the other.
@@ -163,6 +166,7 @@ The model is **trained in Google Colab** and **runs on the Jetson**. The two env
 
 ## Installation - MM
 *Step-by-step, copy-paste commands in code blocks, from a fresh Jetson to a ready environment. Include how to obtain model weights and datasets.*
+The initial Jetson configuration followed NVIDIA's official Jetson Orin Nano Quick Start Guide [3] and the ME/EE 5990 course deployment guide [1]. The Python virtual environment and headless JupyterLab configuration were adapted from the course-provided Headless Lab Setup Guide [2].
 
 ### 1. Set Up the NVIDIA Jetson Orin Nano
 
@@ -550,6 +554,12 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 ## Acknowledgments & References - DM
 
 *Credit for third-party code, pretrained models, datasets, tutorials, and NVIDIA Teaching Kit materials you built on. Link papers and repositories you used.*
+
+[1] A. Fath, *Jetson Course Environment: Clean Installation and Class Deployment*, ver. 3. ME/EE 5990: Edge AI and Robotics, University of Vermont, Burlington, VT, USA, Fall 2026. Course instructional material.
+
+[2] A. Fath, *NVIDIA Jetson Orin Nano: Headless Lab Setup Guide — WiFi Hotspot, Virtual Environment, and Auto JupyterLab*. ME 5990: Edge AI and Robotics, University of Vermont, Burlington, VT, USA, Fall 2026. Course instructional material.
+
+[3] NVIDIA Corporation, "Quick Start Guide," *Jetson Orin Nano Developer Kit User Guide*, JetPack 7.2.1. [Online]. Available: [NVIDIA Jetson Orin Nano Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html). Accessed: Dec. 3, 2026.
 
 ## AI-Use Disclosure - DM
 
