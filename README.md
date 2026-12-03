@@ -83,6 +83,7 @@ The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification an
 | 3D-printed PLA servo mounting bracket | 1 | Secures the servo beneath the platform |
 | 3D-printed PLA camera mounting bracket | 1 | Secures the overhead camera mount above the platform |
 | 3D-printed support legs | 2 | Hold the platform at an incline |
+| Lead screw | 1 | Supports the laser cut overhead camera mount |
 | Mounting screws and hardware | As needed | Secure the servo and assembly |
 | Hot glue and painters tape | As needed | Secure the servo and assembly |
 
@@ -160,62 +161,174 @@ The model is **trained in Google Colab** and **runs on the Jetson**. The two env
 ## Installation - MM *EDIT THIS!*
 *Step-by-step, copy-paste commands in code blocks, from a fresh Jetson to a ready environment. Include how to obtain model weights and datasets.*
 
+## Installation
+
 ### 1. Set Up the NVIDIA Jetson Orin Nano
 
-Follow the official [NVIDIA Jetson Orin Nano Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html) to configure the Jetson and install JetPack.
+Follow the official [NVIDIA Jetson Orin Nano Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html) to complete the initial setup of the Jetson.
 
-Connect the USB webcam and wire the servo motor according to the instructions provided in the [Hardware](#hardware) section.
+This project was developed using the ME 5990 course environment:
 
-### 2. Download the Project Files
+- JetPack 7.2.1
+- Ubuntu 24.04
+- CUDA 13.2
+- Python 3.12.3
 
-Clone this GitHub repository onto the Jetson:
+After completing the initial Ubuntu setup, connect the Jetson to the internet and install the full JetPack package:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
-cd YOUR_REPOSITORY_NAME
+sudo apt update
+sudo apt install nvidia-jetpack
+sudo reboot
 ```
 
-Alternatively, download the repository by selecting **Code → Download ZIP** at the top of this GitHub page and extract the files onto the Jetson.
+### 2. Configure the Python Environment
 
-The project is implemented using Jupyter notebooks. The primary notebooks are:
-*CHECK THIS!*
-| Notebook | Purpose |
+Create and activate a Python virtual environment called `edgeai`. The `--system-site-packages` option allows the environment to access compatible libraries installed at the system level.
+
+```bash
+sudo apt install -y python3-venv python3-pip python3-opencv git v4l-utils
+
+mkdir -p ~/ME5990
+python3 -m venv --system-site-packages ~/ME5990/edgeai
+source ~/ME5990/edgeai/bin/activate
+
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install jupyterlab ipykernel numpy Jetson.GPIO
+```
+
+If compatible versions of PyTorch and torchvision are not already installed, install them for CUDA 13.2:
+
+```bash
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+```
+
+Register the virtual environment as a Jupyter kernel:
+
+```bash
+python -m ipykernel install --user --name=edgeai --display-name="ME5990 Edge AI"
+```
+
+Verify that the required libraries are available:
+
+```bash
+python -c "import cv2, numpy, torch, torchvision; print('CUDA available:', torch.cuda.is_available())"
+```
+
+Refer to the [NVIDIA Jetson.GPIO documentation](https://github.com/NVIDIA/jetson-gpio) to configure GPIO permissions for the current user.
+
+### 3. Configure the Camera and Servo Motor
+
+Connect the Logitech C270 USB webcam and wire the servo motor according to the wiring instructions in the Hardware section.
+
+Verify that the USB camera is recognized:
+
+```bash
+v4l2-ctl --list-devices
+```
+
+The notebook uses `/dev/video0` by default.
+
+The servo is controlled through physical pin 32 of the Jetson's GPIO header using a 50 Hz PWM signal. Ensure that pin 32 is configured for hardware PWM.
+
+During development, the PWM7 clock required additional configuration for the servo to operate correctly. Create the following configuration script on the Jetson:
+
+```bash
+sudo tee /usr/local/sbin/configure-servo-pwm.sh > /dev/null <<'EOF'
+#!/bin/bash
+set -e
+
+BASE=/sys/kernel/debug/bpmp/debug/clk/pwm7
+
+# Wait for the clock interface to become available
+for i in {1..30}; do
+    if [ -e "$BASE/state" ] && [ -e "$BASE/rate" ]; then
+        break
+    fi
+    sleep 1
+done
+
+# Enable PWM7 and request the working clock rate
+echo 1 > "$BASE/state"
+echo 19200000 > "$BASE/rate"
+
+echo "PWM7 clock configured."
+cat /sys/kernel/debug/clk/pwm7/clk_rate
+EOF
+```
+
+Make the script executable and run it:
+
+```bash
+sudo chmod +x /usr/local/sbin/configure-servo-pwm.sh
+sudo /usr/local/sbin/configure-servo-pwm.sh
+```
+
+This enables the PWM7 clock and requests a clock rate of 19.2 MHz. The configuration may need to be reapplied after rebooting. This workaround is specific to the Jetson configuration used in this project.
+
+### 4. Download the Project Files
+
+Download this repository by selecting **Code → Download ZIP** at the top of the GitHub page and extract the files onto the Jetson.
+
+Alternatively, clone the repository using the URL provided under the **Code** menu.
+
+The primary notebook, [recycling_sorter.ipynb](code/recycling_sorter.ipynb), contains the code required for camera initialization, model inference, servo actuation, empty-ramp calibration, continuous sorting, and data logging.
+
+### 5. Obtain the Trained Model and Dataset
+
+The sorting system uses a trained ResNet-18 classification model to distinguish between aluminum cans and plastic bottles.
+
+The notebook requires two additional files:
+
+| File | Purpose |
 | --- | --- |
-| `bottle_classifier_colab.ipynb` | Model training and evaluation using Google Colab |
-| `recycling_sorter_exit_hold_v2.ipynb` | Real-time image classification and servo control on the Jetson |
+| `model_best.pt` | Trained ResNet-18 model weights |
+| `meta.json` | Class labels, input image size, and normalization parameters |
 
-### 3. Install Dependencies
+Obtain these files from the project team or the associated GitHub release when available.
 
-Install the required Python libraries listed in the [Software & Libraries](#software--libraries) section.
+By default, the notebook looks for these files in `/work` if that directory exists, or `~/work` otherwise.
+
+To use a directory in your home folder, create it using:
 
 ```bash
-python3 -m pip install -r requirements.txt
+mkdir -p ~/work
 ```
 
-PyTorch and torchvision must be compatible with the installed JetPack version. Refer to the [NVIDIA PyTorch Installation Guide](https://docs.nvidia.com/deeplearning/frameworks/install-pytorch-jetson-platform/) for installation instructions.
+Place both model files in this directory and update the `WORK` variable in Section 2 of the notebook if necessary.
 
-### 4. Obtain the Model and Dataset
+The original training dataset consists of images of aluminum cans and plastic bottles, including images collected using the physical sorting platform and additional augmented images. The training dataset is not required to operate the system using the trained model.
 
-The trained model weights and associated files are available in the [models directory](models/).
+### 6. Launch JupyterLab
 
-The training dataset can be obtained from the [data directory](data/) or recreated by collecting images of aluminum cans and plastic bottles using the webcam and sorting platform.
+Activate the virtual environment and launch JupyterLab:
 
-Users who wish to retrain or modify the classification model can open `bottle_classifier_colab.ipynb` in [Google Colab](https://colab.research.google.com/) and execute the notebook cells sequentially.
+```bash
+source ~/ME5990/edgeai/bin/activate
+jupyter lab
+```
 
-Retraining is not necessary if using the provided trained model.
-
-### 5. Launch JupyterLab
-
-On the Jetson, start JupyterLab:
+If the Jetson has already been configured for headless operation using the course setup guide, JupyterLab can instead be started using:
 
 ```bash
 sudo systemctl start jupyterlab
 ```
 
-Open `recycling_sorter_exit_hold_v2.ipynb` in JupyterLab.
+Connect a laptop to the configured Jetson hotspot and open `http://192.168.50.1:8888` in a web browser. Keep authentication enabled when accessing JupyterLab over a network.
 
-The system is now ready for initialization. Follow the instructions in the [Usage / How to Run](#usage--how-to-run) section to calibrate and operate the recycling sorter.
+Navigate to `code/recycling_sorter.ipynb` and select the **ME5990 Edge AI** kernel.
 
+The system is now ready for calibration and operation. Follow the instructions in the Usage / How to Run section. For initial testing, set `SERVO_MODE = "none"` in Section 2 to test the classification system without physically actuating the servo.
+
+### Troubleshooting
+
+| Issue | Possible Solution |
+| --- | --- |
+| Camera does not open | Verify the USB connection and camera index, and close other notebooks using the camera. |
+| Model files not found | Verify the locations of `model_best.pt` and `meta.json` and update the `WORK` variable. |
+| Servo does not move | Check wiring, GPIO permissions, pin configuration, and the PWM7 clock configuration. |
+| CUDA is unavailable | Verify that PyTorch and torchvision are compatible with the installed JetPack and CUDA versions. |
+| JupyterLab does not start | Verify that the virtual environment is activated or check the status of the JupyterLab service. |
 
 ## Usage / How to Run
 
