@@ -62,6 +62,7 @@ https://drive.google.com/file/d/1Z0MDnS_8vyau_BDHRUOL6N-i74xU6LeT/view?usp=shari
 <p align="center">
   <img width="541" height="842" alt="image" src="https://github.com/user-attachments/assets/2fdc5072-7143-446d-a8cf-9c937dfc5cbb" />
 </p>
+*Figure 1: Flowchart of system architecture.*
 
 ## Hardware - MM
 The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification and servo control. A USB webcam mounted above the sorting platform captures images of incoming recyclables. A single servo beneath the platform rotates a 3D-printed arm to direct aluminum cans and plastic bottles into separate collection areas. The inclined platform uses gravity to move items through the sorting system.
