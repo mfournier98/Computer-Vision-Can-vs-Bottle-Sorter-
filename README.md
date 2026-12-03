@@ -339,14 +339,14 @@ The camera's frame rate was sufficient to provide the AI model with a continuous
 | Minimum sampled inference time | 24 ms |
 | Maximum sampled inference time | 29 ms |
 | Equivalent live inference rate | 36.1 images/s |
-| Average measured classification confidence | 85.8% |
+| Average measured classification confidence | 86.1% |
 | Minimum sampled classification confidence | 74% |
 | Maximum sampled classification confidence | 98% |
 | Metal minimum servo hold time | 1.0 s |
 | Plastic minimum servo hold time | 2.5 s |
 | Servo neutral position | 90° |
 | Servo actuation angle from center | ±45° |
-| Recorded correct classifications | 9/9 |
+| Recorded correct classifications | 19/19 |
 | Recorded classification accuracy | 100% |
 
 The inference time of the AI model was significantly shorter than the time required for the mechanical sorting process. As a result, the overall sorting speed was primarily limited by the physical movement of the recyclable objects and the servo control sequence rather than the computational performance of the AI model. The equivalent inference rate represents the computational processing capability of the model rather than the measured camera frame rate or physical sorting throughput.
