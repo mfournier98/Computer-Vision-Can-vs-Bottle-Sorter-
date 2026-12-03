@@ -106,7 +106,9 @@ The base, sidewalls and overhead camera mount were designed in SolidWorks and la
 *Figure 3: Underside view of the platform showing the servo mounting location.*
 
 ADD HERE!
-*Figure 4: Full system built with all componets.*
+*Figure 4: Front view of full system built with all componets.*
+
+*Figure 5: Side view of full system built with all componets.*
 
 The mechanical design files of required components are available in the [hardware directory](hardware/), including the SolidWorks files, STL files for the arm, bracket and legs, and laser-cutting files for the wooden components.
 
