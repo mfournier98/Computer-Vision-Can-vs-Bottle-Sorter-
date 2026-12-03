@@ -78,19 +78,21 @@ The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification an
 | Battery pack | 1 | Supplies the external servo power circuit | — |
 | Breadboard | 1 | Provides shared ground and wiring connections | — |
 | Jumper wires | As needed | Connect the Jetson, servo, and power circuit | — |
-| Laser-cut wood base, sidewalls, and overhead camera mount | 1 assembly | Supports the recycling items and positions the camera | — |
+| Laser-cut wood base | 1 | Support recycling items | LINK! |
+| Laser-cut sidewalls | 2 | Contains recycling items | LINK! |
+| 12.5"x 4"x 1/8" wood piece supporting camera | 1 | Provides additional height to camera | — |
 | 3D-printed PLA sorting arm | 1 | Directs objects into the appropriate collection area | [SolidWorks](hardware/bar.SLDPRT), [STL](hardware/bar.STL) |
 | 3D-printed PLA servo mounting bracket | 1 | Secures the servo beneath the platform | [SolidWorks](hardware/servo%20bracket.SLDPRT), [STL](hardware/servo%20bracket.STL) |
-| 3D-printed PLA camera mounting bracket | 1 | Secures the overhead camera mount above the platform | [SolidWorks](hardware/camera%20stand.SLDPRT), [STL](hardware/camera%20stand.STL) |
+| 3D-printed PLA camera mounting stand | 1 | Secures the overhead camera mount above the platform | [SolidWorks](hardware/camera%20stand.SLDPRT), [STL](hardware/camera%20stand.STL) |
+| 3D-printed PLA assembly bracket pieces | 6 | Attached wood base and side walls | [SolidWorks](hardware/bracket.SLDPRT), [STL](hardware/bracket.STL) |
 | 3D-printed support legs | 2 | Hold the platform at an incline | LINK! |
 | 9.5" lead screw | 1 | Supports the laser-cut overhead camera mount | — |
 | Washer | 1 | Attaches the lead screw to the camera mount | — |
-| Mounting screws and hardware | As needed | Secure the servo and assembly | — |
-| Hot glue and painter's tape | As needed | Secure the servo and assembly | — |
+| Small mounting screws | 1 | Secure the servo to bracket | — |
+| Hot glue | As needed | Secure the servo and assembly | — |
+| Painter's tape | As needed | Secure the servo and assembly | — |
 
 All available mechanical design files can be found in the [hardware directory](hardware/). Original SolidWorks part files are provided to allow users to modify the design, while STL files are provided for direct use in 3D-printing slicer software.
-
-*Need to check if we have legs.. Check screws. *
 
 ### Mechanical Assembly
 The base, sidewalls and overhead camera mount were designed in SolidWorks and laser-cut from wood. The sidewalls constrain the objects to the camera's field of view and guide them toward the sorting arm. The arm and servo bracket were 3D-printed from PLA. The servo is mounted under the base, with its output shaft passing through the platform and connecting to the arm. The arm rotates 45° in either direction from its neutral position, opening one path while blocking the other.
