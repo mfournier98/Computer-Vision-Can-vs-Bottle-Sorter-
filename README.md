@@ -168,12 +168,15 @@ The model is **trained in Google Colab** and **runs on the Jetson**. The two env
 
 Follow the official [NVIDIA Jetson Orin Nano Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html) to complete the initial setup of the Jetson.
 
-This project was developed using the ME 5990 course environment:
+The recycling sorter was developed and tested using the following system environment:
 
-- JetPack 7.2.1
-- Ubuntu 24.04
-- CUDA 13.2
-- Python 3.12.3
+| Component | Version |
+| --- | --- |
+| JetPack | 7.2.1-b49 |
+| Jetson Linux (L4T) | 39.2.1 |
+| Operating System | Ubuntu 24.04.5 LTS |
+| Python | 3.12.3 |
+| CUDA Toolkit | 13.2.86 |
 
 After completing the initial Ubuntu setup, connect the Jetson to the internet and install the full JetPack package:
 
@@ -182,6 +185,8 @@ sudo apt update
 sudo apt install nvidia-jetpack
 sudo reboot
 ```
+
+For reproducibility, use the same JetPack release as the original system. Previous releases are available through the [NVIDIA JetPack Archive](https://developer.nvidia.com/embedded/jetpack-archive).
 
 ### 2. Configure the Python Environment
 
