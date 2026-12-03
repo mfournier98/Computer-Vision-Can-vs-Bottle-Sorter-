@@ -158,7 +158,7 @@ The model is **trained in Google Colab** and **runs on the Jetson**. The two env
 | Matplotlib | 3.10.0 | Training curves and confusion-matrix plots |
 | Python standard library | — | `os`, `shutil`, `subprocess`, `json`, `random`: file handling, unzipping the dataset, saving class labels |
 
-## Installation - MM *EDIT THIS!*
+## Installation - MM
 *Step-by-step, copy-paste commands in code blocks, from a fresh Jetson to a ready environment. Include how to obtain model weights and datasets.*
 
 ## Installation
@@ -266,39 +266,31 @@ sudo /usr/local/sbin/configure-servo-pwm.sh
 
 This enables the PWM7 clock and requests a clock rate of 19.2 MHz. The configuration may need to be reapplied after rebooting. This workaround is specific to the Jetson configuration used in this project.
 
-### 4. Download the Project Files
+### 4. Download the Project Files and Trained Model
 
-Download this repository by selecting **Code → Download ZIP** at the top of the GitHub page and extract the files onto the Jetson.
+Download this repository by selecting **Code → Download ZIP** at the top of the GitHub page.
 
-Alternatively, clone the repository using the URL provided under the **Code** menu.
+The following files are required to operate the recycling sorter:
 
-The primary notebook, [recycling_sorter.ipynb](code/recycling_sorter.ipynb), contains the code required for camera initialization, model inference, servo actuation, empty-ramp calibration, continuous sorting, and data logging.
+- [recycling_sorter.ipynb](code/recycling_sorter.ipynb) — Main sorting notebook.
+- [meta.json](code/meta.json) — Model configuration and class labels.
+- [model_best.pt](../../releases/download/v1.0/model_best.pt) — Trained ResNet-18 model weights, provided as a GitHub Release asset due to file size.
 
-### 5. Obtain the Trained Model and Dataset
-
-The sorting system uses a trained ResNet-18 classification model to distinguish between aluminum cans and plastic bottles.
-
-The notebook requires two additional files:
-
-| File | Purpose |
-| --- | --- |
-| `model_best.pt` | Trained ResNet-18 model weights |
-| `meta.json` | Class labels, input image size, and normalization parameters |
-
-Obtain these files from the project team or the associated GitHub release when available.
-
-By default, the notebook looks for these files in `/work` if that directory exists, or `~/work` otherwise.
-
-To use a directory in your home folder, create it using:
+Create a working directory on the Jetson:
 
 ```bash
 mkdir -p ~/work
 ```
 
-Place both model files in this directory and update the `WORK` variable in Section 2 of the notebook if necessary.
+Place all three files in this directory. The provided model weights allow the system to operate without additional model training.
 
-The original training dataset consists of images of aluminum cans and plastic bottles, including images collected using the physical sorting platform and additional augmented images. The training dataset is not required to operate the system using the trained model.
+### 5. Obtain the Dataset (Optional)
 
+The images collected during project development are available in [captures.zip](code/captures.zip).
+
+Download and extract the ZIP file to access the images. Additional images can be collected using the provided [capture.py](code/capture.py) script.
+
+The captured images are not required to operate the recycling sorter using the provided trained model.
 ### 6. Launch JupyterLab
 
 Activate the virtual environment and launch JupyterLab:
