@@ -85,7 +85,8 @@ The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification an
 | 3D-printed PLA servo mounting bracket | 1 | Secures the servo beneath the platform | [SolidWorks](hardware/servo%20bracket.SLDPRT), [STL](hardware/servo%20bracket.STL) |
 | 3D-printed PLA camera mounting stand | 1 | Secures the overhead camera mount above the platform | [SolidWorks](hardware/camera%20stand.SLDPRT), [STL](hardware/camera%20stand.STL) |
 | 3D-printed PLA assembly bracket pieces | 6 | Attached wood base and side walls | [SolidWorks](hardware/bracket.SLDPRT), [STL](hardware/bracket.STL) |
-| 3D-printed support legs | 2 | Hold the platform at an incline | LINK! |
+| 3D-printed support long leg | 2 | Hold the platform at an incline | LINK! |
+| 3D-printed support short leg | 2 | Hold the platform at an incline | LINK! |
 | 9.5" lead screw | 1 | Supports the laser-cut overhead camera mount | — |
 | Washer | 1 | Attaches the lead screw to the camera mount | — |
 | Small mounting screws | 1 | Secure the servo to bracket | — |
