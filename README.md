@@ -78,15 +78,15 @@ The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification an
 | Battery pack | 1 | Supplies the external servo power circuit | — |
 | Breadboard | 1 | Provides shared ground and wiring connections | — |
 | Jumper wires | As needed | Connect the Jetson, servo, and power circuit | — |
-| Laser-cut wood base | 1 | Support recycling items | LINK! |
-| Laser-cut sidewalls | 2 | Contains recycling items | LINK! |
+| Laser-cut wood base | 1 | Support recycling items | [Drawing](hardware/ME5990%20BasePlate.dwg) |
+| Laser-cut sidewalls | 2 | Contains recycling items | [Drawing](hardware/ME5990_Walls.dwg) |
 | 12.5"x 4"x 1/8" wood piece supporting camera | 1 | Provides additional height to camera | — |
 | 3D-printed PLA sorting arm | 1 | Directs objects into the appropriate collection area | [SolidWorks](hardware/bar.SLDPRT), [STL](hardware/bar.STL) |
 | 3D-printed PLA servo mounting bracket | 1 | Secures the servo beneath the platform | [SolidWorks](hardware/servo%20bracket.SLDPRT), [STL](hardware/servo%20bracket.STL) |
 | 3D-printed PLA camera mounting stand | 1 | Secures the overhead camera mount above the platform | [SolidWorks](hardware/camera%20stand.SLDPRT), [STL](hardware/camera%20stand.STL) |
 | 3D-printed PLA assembly bracket pieces | 6 | Attached wood base and side walls | [SolidWorks](hardware/bracket.SLDPRT), [STL](hardware/bracket.STL) |
-| 3D-printed support long leg | 2 | Hold the platform at an incline | LINK! |
-| 3D-printed support short leg | 2 | Hold the platform at an incline | LINK! |
+| 3D-printed support long leg | 2 | Hold the platform at an incline | [SolidWorks](hardware/long%20leg.SLDPRT), [STL](hardware/long%20leg.STL) |
+| 3D-printed support short leg | 2 | Hold the platform at an incline | [SolidWorks](hardware/short%20leg.SLDPRT), [STL](hardware/short%20leg.STL) |
 | 9.5" lead screw | 1 | Supports the laser-cut overhead camera mount | — |
 | Washer | 1 | Attaches the lead screw to the camera mount | — |
 | Small mounting screws | 1 | Secure the servo to bracket | — |
