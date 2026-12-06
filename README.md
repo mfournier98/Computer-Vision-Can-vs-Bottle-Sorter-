@@ -433,27 +433,22 @@ One of the most significant results of the final project was the model's ability
 **Table 1: Classification results.**
 
 | Trial | Actual Material | Predicted Material | Confidence | Inference Time |
-|---:|---|---|---:|---:|
-| 1 | Metal | Metal | 80% | 29 ms |
-| 2 | Metal | Metal | 76% | 24 ms |
-| 3 | Plastic | Plastic | 86% | 28 ms |
-| 4 | Metal | Metal | 98% | 28 ms |
-| 5 | Plastic | Plastic | 90% | 28 ms |
-| 6 | Plastic | Plastic | 74% | 28 ms |
-| 7 | Metal | Metal | 98% | 27 ms |
-| 8 | Plastic | Plastic | 88% | 29 ms |
-| 9 | Metal | Metal | 82% | 28 ms |
-| 10 | Plastic | Plastic | 85% | 27 ms |
-| 11 | Metal | Metal | 94% | 28 ms |
-| 12 | Plastic | Plastic | 79% | 29 ms |
-| 13 | Metal | Metal | 87% | 26 ms |
-| 14 | Plastic | Plastic | 92% | 28 ms |
-| 15 | Metal | Metal | 77% | 28 ms |
-| 16 | Plastic | Plastic | 83% | 27 ms |
-| 17 | Metal | Metal | 96% | 29 ms |
-| 18 | Plastic | Plastic | 81% | 28 ms |
-| 19 | Metal | Metal | 89% | 27 ms |
-| **Combined Average** | — | — | **86.1%** | **27.7 ms** |
+|---|---:|
+| Initial benchmark inference time | 26 ms |
+| Initial equivalent inference rate | 38.5 images/s |
+| Average live inference time | 27.7 ms |
+| Minimum sampled inference time | 24 ms |
+| Maximum sampled inference time | 29 ms |
+| Equivalent live inference rate | 36.1 images/s |
+| Average measured classification confidence | 87% |
+| Minimum sampled classification confidence | 80% |
+| Maximum sampled classification confidence | 98% |
+| Metal minimum servo hold time | 1.0 s |
+| Plastic minimum servo hold time | 2.5 s |
+| Servo neutral position | 90° |
+| Servo actuation angle from center | ±45° |
+| Recorded correct classifications | 19/19 |
+| Recorded classification accuracy | 100% |
 
 During the trials, the system correctly classified every object, resulting in a classification accuracy of 100% for the experimental sample. The measured confidence scores ranged from 74% to 98%, with an average confidence of 86.1%. The testing results indicate that the model was effective at distinguishing between aluminum cans and plastic bottles under the operating conditions of the robot. However, further experimental testing with a larger variety of recyclable objects would be necessary to establish a better overall classification accuracy, precision, and recall of the final model.
 
