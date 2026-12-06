@@ -556,6 +556,54 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 
 *A short folder tree explaining what lives where.*
 
+```text
+.
+├── code/
+│   ├── bottle_classifier_colab.ipynb
+│   ├── capture.py
+│   ├── captures.zip
+│   ├── meta.json
+│   ├── model_best.pt
+│   └── recycling_sorter.ipynb
+├── hardware/
+│   ├── ME5990 BasePlate.dwg
+│   ├── ME5990_Walls.dwg
+│   ├── README.md
+│   ├── bar.SLDPRT
+│   ├── bar.STL
+│   ├── bracket.SLDPRT
+│   ├── bracket.STL
+│   ├── camera stand.SLDPRT
+│   ├── camera stand.STL
+│   ├── long leg.SLDPRT
+│   ├── long leg.STL
+│   ├── servo bracket.SLDPRT
+│   ├── servo bracket.STL
+│   ├── short leg.SLDPRT
+│   └── short leg.STL
+├── .gitignore
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
+
+- `code/` — Model training, image collection, trained model weights, and system operation files.
+  - `bottle_classifier_colab.ipynb` — Model training and evaluation notebook.
+  - `capture.py` — Script for collecting images.
+  - `captures.zip` — Compressed archive of captured images.
+  - `meta.json` — Model metadata, class labels, and preprocessing parameters.
+  - `model_best.pt` — Trained ResNet-18 model weights.
+  - `recycling_sorter.ipynb` — Main notebook for real-time classification, calibration, servo control, and automated sorting.
+- `hardware/` — Mechanical design and fabrication files.
+  - `.dwg` files — Designs for laser-cutting the wooden components.
+  - `.SLDPRT` files — Original editable SolidWorks part models.
+  - `.STL` files — Exported models for 3D printing.
+  - `README.md` — Additional hardware documentation.
+- `.gitignore` — Excludes temporary files, virtual environments, and generated outputs from version control.
+- `LICENSE` — Open-source licensing terms.
+- `README.md` — Main project documentation.
+- `requirements.txt` — Python dependencies and tested library versions.
+
 ## Acknowledgments & References - DM
 
 *Credit for third-party code, pretrained models, datasets, tutorials, and NVIDIA Teaching Kit materials you built on. Link papers and repositories you used.*
