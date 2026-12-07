@@ -98,7 +98,7 @@ All available mechanical design files can be found in the [hardware directory](h
 ### Mechanical Assembly
 The base, sidewalls and overhead camera mount were designed in SolidWorks and laser-cut from wood. The sidewalls constrain the objects to the camera's field of view and guide them toward the sorting arm. The arm and servo bracket were 3D-printed from PLA. The servo is mounted under the base, with its output shaft passing through the platform and connecting to the arm. The arm rotates 45° in either direction from its neutral position, opening one path while blocking the other.
 
-<img width="647" height="592" alt="cad overhead" src="https://github.com/user-attachments/assets/39c56795-1722-4463-aff5-4cc8e0ee3833" />
+<img width="700" height="650" alt="cad overhead" src="https://github.com/user-attachments/assets/39c56795-1722-4463-aff5-4cc8e0ee3833" />
 
 *Figure 2: SolidWorks assembly showing the camera mount, base, sidewalls and actuated arm, labelled.*
 
@@ -106,12 +106,15 @@ The base, sidewalls and overhead camera mount were designed in SolidWorks and la
 
 *Figure 3: Underside view of the platform showing the servo mounting location.*
 
-ADD HERE!
+<img width="612" height="816" alt="front_view" src="https://github.com/user-attachments/assets/4c193596-5a14-476a-819d-48836329af0b" />
+
 *Figure 4: Front view of full system built with all componets.*
+
+<img width="612" height="816" alt="side_view" src="https://github.com/user-attachments/assets/ea08fe0b-8f86-4ac6-9796-d814117e949f" />
 
 *Figure 5: Side view of full system built with all componets.*
 
-The mechanical design files of required components are available in the [hardware directory](hardware/), including the SolidWorks files, STL files for the arm, bracket and legs, and laser-cutting files for the wooden components.
+Figure 4 and Figure 5 show the full system built with all of the required components to be referenced when building and assembling the system. The mechanical design files of required components are available in the [hardware directory](hardware/), including the SolidWorks files, STL files for the arm, bracket and legs, and laser-cutting files for the wooden components.
 
 ### Wiring & Servo Control
 The following connections were used in to create this system. The servo signal uses physical header pin 32 (GPIO.BOARD numbering), and the Jetson and external servo supply share a common ground.
@@ -128,7 +131,7 @@ The following connections were used in to create this system. The servo signal u
 
 <img width="745" height="470" alt="wiring" src="https://github.com/user-attachments/assets/2823c12d-5c00-4ef4-8a85-dafa661f977c" />
 
-*Figure 5: Close-up image of wiring connections.*
+*Figure 6: Close-up image of wiring connections.*
 
 Safety Note: Disconnect both power supplies before changing wiring. Do not connect the external 5 V supply to the Jetson's GPIO or power pins. Verify the servo accepts the Jetson's 3.3 V PWM signal, and configure pin 32 for hardware PWM. Keep hands clear of the arm during operation.
 *Bill of materials (Jetson Orin Nano kit parts plus any additional hardware), photos of the robot or setup, wiring notes, and CAD/3D-print files or links.*
