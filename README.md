@@ -625,12 +625,10 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 <a id="ref3"></a>[3] Yang, M. & Thung, G. (2016). *Classification of Trash for Recyclability Status.* Stanford CS229 Project Report. https://cs229.stanford.edu/proj2016/report/ThungYang-ClassificationOfTrashForRecyclabilityStatus-report.pdf  
 <a id="ref4"></a>[4] Mao, W.-L., Chen, W.-C., Wang, C.-T. & Lin, Y.-H. (2021). Recycling waste classification using optimized convolutional neural network. *Resources, Conservation and Recycling*, 164, 105132. https://doi.org/10.1016/j.resconrec.2020.105132
 
-
 ## AI-Use Disclosure - DM
 
 From the start, our team planned to train a convolutional neural network (CNN) in Google Colab to tell aluminum cans from plastic bottles. Claude (Anthropic) helped bridge the gap between that plan and a working model by writing large sections of the code in our Colab notebook (bottle_classifier_colab.ipynb), including:
 
-Loading and cleaning our image dataset from Google Drive
 Setting up data augmentation, the pretrained ResNet-18 model, and the training loop
 Evaluating the model and applying the 60% confidence cutoff for "neither"
 Exporting the model and checking that the Jetson's image processing matches training
