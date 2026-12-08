@@ -35,15 +35,18 @@ Instructor: Dr. Alireza Fath.
 - [AI-Use Disclosure](#ai-use-disclosure)
 - [License](#license)
 
-## Overview & Motivation -DM
+## Overview & Motivation
 
-*The problem, why it matters (industry or research), key features, and which course modules (M1–M6) the project integrates (at least two).*
+Our project addresses the recycling industry's need for better sorting, which produces cleaner recycling. Plastic waste is a growing global problem, and only a small fraction of it is actually recycled [[1]](#ref1). Recycling facilities use some automated mechanical systems to sort material, but they also rely on workers who stand beside the line and pick out specific materials by eye. These workers have to reach in, grab the right items, and manually sort them or remove contaminants. The job is difficult to fill and unpleasant to work.
 
-Our project addresses the recycling industry's need for better sorting, which produces cleaner recycling. Recycling facilities use some automated mechanical systems to sort material, but they also rely on workers who stand beside the line and pick out specific materials by eye. These workers have to reach in, grab the right items, and manually sort them or remove contaminants. The job is difficult to fill and unpleasant to work.
+With edge AI, a camera can replace the worker's eyes and mechanical arms can replace their hands. This produces higher-quality recycling that benefits the environment and frees up human labor for other tasks. It can also lower the cost of recycling and make recycling processes more widely available.
 
-With edge AI, a camera can replace the worker's eyes and mechanical arms can replace their hands. This produces higher-quality recycling that benefits the environment and frees up human labor for other tasks. It can also lower the cost of recycling and make recycling processes more widely available. The key features of this project are a high-mounted camera that feeds images to a neural network running on a Jetson, and a servo-actuated mechanical arm at the base of the ramp that sorts the materials.
+This idea has already been explored in both research and industry. In 2016, the TrashNet dataset of 2,527 single-item images reached about 63% accuracy using early machine learning methods [[3]](#ref3). By 2021, an optimized CNN using transfer learning and image augmentation reached 99.6% on the same dataset [[4]](#ref4). In industry, AMP Robotics uses AI vision to guide robot arms on conveyors at about 80 picks per minute with up to 99% accuracy, but on costly facility-grade hardware [[2]](#ref2). What is left open is that these benchmarks use clean single-item photos, while real recycling streams are crushed and mixed, and industrial systems are expensive. Our project aims for a compact, low-cost sorter that brings vision and robotics together on a single edge device.
 
-This project draws on several course modules, particularly **Module 2: Vision Deep Neural Networks** and **Module 4: Autonomous Robotics**. It relies on a neural network our team created and trained on bottles and cans. A product used by recycling plants would rely on a similar but more robust system that can target whichever materials the plant needs. Our system uses a simple servo as a proof of concept for sorting. A product deployed at recycling plants would use an autonomous robotic arm that can grab or redirect specific materials.
+The key features of this project are a high-mounted camera that feeds images to a neural network running on a Jetson, and a servo-actuated mechanical arm at the base of the ramp that sorts the materials.
+
+This project draws on several course modules, particularly **Module 2: Vision Deep Neural Networks** and **Module 4: Autonomous Robotics**. It relies on a neural network our team created and trained on bottles and cans, using the same transfer learning and augmentation approach that worked well in prior work [[4]](#ref4). A product used by recycling plants would rely on a similar but more robust system that can target whichever materials the plant needs. Our system uses a simple servo as a proof of concept for sorting. A product deployed at recycling plants would use an autonomous robotic arm that can grab or redirect specific materials, like the AMP Cortex system [[2]](#ref2).
+
 ## Demo
 <p align="center">
   <img width="420" height="340" alt="GIF 2 (1)" src="https://github.com/user-attachments/assets/10dd941b-684e-4128-be64-82c17bd7447c" />
@@ -616,6 +619,12 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 [2] A. Fath, *NVIDIA Jetson Orin Nano: Headless Lab Setup Guide — WiFi Hotspot, Virtual Environment, and Auto JupyterLab*. ME 5990: Edge AI and Robotics, University of Vermont, Burlington, VT, USA, Fall 2026. Course instructional material.
 
 [3] NVIDIA Corporation, "Quick Start Guide," *Jetson Orin Nano Developer Kit User Guide*, JetPack 7.2.1. [Online]. Available: [NVIDIA Jetson Orin Nano Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html). Accessed: Dec. 3, 2026.
+
+<a id="ref1"></a>[1] OECD (2022). *Global Plastics Outlook: Economic Drivers, Environmental Impacts and Policy Options.* OECD Publishing, Paris. https://doi.org/10.1787/de747aef-en  
+<a id="ref2"></a>[2] Ellen MacArthur Foundation. *Artificial intelligence for recycling: AMP Robotics* (circular economy case study). https://ellenmacarthurfoundation.org/circular-examples/artificial-intelligence-for-recycling-amp-robotics  
+<a id="ref3"></a>[3] Yang, M. & Thung, G. (2016). *Classification of Trash for Recyclability Status.* Stanford CS229 Project Report. https://cs229.stanford.edu/proj2016/report/ThungYang-ClassificationOfTrashForRecyclabilityStatus-report.pdf  
+<a id="ref4"></a>[4] Mao, W.-L., Chen, W.-C., Wang, C.-T. & Lin, Y.-H. (2021). Recycling waste classification using optimized convolutional neural network. *Resources, Conservation and Recycling*, 164, 105132. https://doi.org/10.1016/j.resconrec.2020.105132
+
 
 ## AI-Use Disclosure - DM
 
