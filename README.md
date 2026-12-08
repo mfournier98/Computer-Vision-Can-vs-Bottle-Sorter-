@@ -67,7 +67,7 @@ https://drive.google.com/file/d/1Z0MDnS_8vyau_BDHRUOL6N-i74xU6LeT/view?usp=shari
 </p>
 <p align="center">Figure 1: Flowchart of system architecture.</p>
 
-## Hardware - MM
+## Hardware
 The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification and servo control. A USB webcam mounted above the sorting platform captures images of incoming recyclables. A single servo beneath the platform rotates a 3D-printed arm to direct aluminum cans and plastic bottles into separate collection areas. The inclined platform uses gravity to move items through the sorting system.
 ### Bill of Materials
 | Component | Quantity | Purpose | Design Files |
@@ -159,10 +159,7 @@ The following connections were used in to create this system. The servo signal u
 Safety Note: Disconnect both power supplies before changing wiring. Do not connect the external 5 V supply to the Jetson's GPIO or power pins. Verify the servo accepts the Jetson's 3.3 V PWM signal, and configure pin 32 for hardware PWM. Keep hands clear of the arm during operation.
 *Bill of materials (Jetson Orin Nano kit parts plus any additional hardware), photos of the robot or setup, wiring notes, and CAD/3D-print files or links.*
 
-## Software & Libraries - DM
-
-*A table of every library or framework used, with version and purpose. Include JetPack, OS, Python, and ROS 2 distribution versions.*
-
+## Software & Libraries
 The model is **trained in Google Colab** and **runs on the Jetson**. The two environments are listed separately: you only need the Jetson libraries to run the sorter.
 
 ### On the Jetson (required to run the system)
@@ -195,8 +192,7 @@ The model is **trained in Google Colab** and **runs on the Jetson**. The two env
 | Matplotlib | 3.10.0 | Training curves and confusion-matrix plots |
 | Python standard library | — | `os`, `shutil`, `subprocess`, `json`, `random`: file handling, unzipping the dataset, saving class labels |
 
-## Installation - MM
-*Step-by-step, copy-paste commands in code blocks, from a fresh Jetson to a ready environment. Include how to obtain model weights and datasets.*
+## Installation
 The initial Jetson configuration followed NVIDIA's official Jetson Orin Nano Quick Start Guide [3] and the ME/EE 5990 course deployment guide [1]. The Python virtual environment and headless JupyterLab configuration were adapted from the course-provided Headless Lab Setup Guide [2].
 
 ### 1. Set Up the NVIDIA Jetson Orin Nano
