@@ -628,7 +628,20 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 
 ## AI-Use Disclosure - DM
 
-*Which AI tools you used and for what, plus links to the flowcharts of AI-assisted code (as required since Milestone 2).*
+From the start, our team planned to train a convolutional neural network (CNN) in Google Colab to tell aluminum cans from plastic bottles. Claude (Anthropic) helped bridge the gap between that plan and a working model by writing large sections of the code in our Colab notebook (bottle_classifier_colab.ipynb), including:
+
+Loading and cleaning our image dataset from Google Drive
+Setting up data augmentation, the pretrained ResNet-18 model, and the training loop
+Evaluating the model and applying the 60% confidence cutoff for "neither"
+Exporting the model and checking that the Jetson's image processing matches training
+
+We ran every cell ourselves and verified the model by testing it on cans and bottles it had never been trained on. When parts of the code were noticeably inefficient, we used follow-up prompts and analysis with Claude to streamline them. Claude also helped us find step-by-step resources for moving the trained model from Colab onto the Jetson.
+
+As required since Milestone 2, we made a flowchart of this AI-assisted code to show we understand how it works:
+
+📄 **[Flowchart: Colab Training Notebook](code/colab_training_flowchart.md)**
+
+Claude and ChatGPT were used for general troubleshooting throughout the entire project, both for debugging code and for fixing general bugs on the Jetson. AI also lightly assisted with formatting and writing this report.
 
 ## License - MM
 *Name of the license, with a LICENSE file in the repository root.*
