@@ -65,8 +65,7 @@ https://drive.google.com/file/d/1Z0MDnS_8vyau_BDHRUOL6N-i74xU6LeT/view?usp=shari
 <p align="center">
   <img width="541" height="842" alt="image" src="https://github.com/user-attachments/assets/2fdc5072-7143-446d-a8cf-9c937dfc5cbb" />
 </p>
-
-*Figure 1: Flowchart of system architecture.*
+<p align="center">Figure 1: Flowchart of system architecture.</p>
 
 ## Hardware - MM
 The recycling sorter uses an NVIDIA Jetson Orin Nano for image classification and servo control. A USB webcam mounted above the sorting platform captures images of incoming recyclables. A single servo beneath the platform rotates a 3D-printed arm to direct aluminum cans and plastic bottles into separate collection areas. The inclined platform uses gravity to move items through the sorting system.
@@ -100,24 +99,45 @@ All available mechanical design files can be found in the [hardware directory](h
 
 ### Mechanical Assembly
 The base, sidewalls and overhead camera mount were designed in SolidWorks and laser-cut from wood. The sidewalls constrain the objects to the camera's field of view and guide them toward the sorting arm. The arm and servo bracket were 3D-printed from PLA. The servo is mounted under the base, with its output shaft passing through the platform and connecting to the arm. The arm rotates 45° in either direction from its neutral position, opening one path while blocking the other.
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="350" alt="cad overhead" src="https://github.com/user-attachments/assets/39c56795-1722-4463-aff5-4cc8e0ee3833" />
+    </td>
+    <td align="center">
+      <img width="350" alt="cad under" src="https://github.com/user-attachments/assets/53e77140-524b-4c8e-9a6c-f3a063df4322" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">(a) Labeled overhead view</td>
+    <td align="center">(b) Underside view</td>
+  </tr>
+</table>
+<p align="center">
+  Figure 2: SolidWorks assembly of the system showing (a) the camera mount, 
+  base, sidewalls, and actuated arm, and (b) the servo mounting location 
+  on the underside of the platform.
+</p>
 
-<img width="700" height="650" alt="cad overhead" src="https://github.com/user-attachments/assets/39c56795-1722-4463-aff5-4cc8e0ee3833" />
+<table align="center">
+  <tr>
+    <td align="center">
+      <img width="300" alt="front_view" src="https://github.com/user-attachments/assets/4c193596-5a14-476a-819d-48836329af0b" />
+    </td>
+    <td align="center">
+      <img width="300" alt="side_view" src="https://github.com/user-attachments/assets/ea08fe0b-8f86-4ac6-9796-d814117e949f" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">(a) Front view</td>
+    <td align="center">(b) Side view</td>
+  </tr>
+</table>
+<p align="center">
+  Figure 3: Front and side views of the fully assembled system.
+</p>
 
-*Figure 2: SolidWorks assembly showing the camera mount, base, sidewalls and actuated arm, labelled.*
-
-<img width="722" height="477" alt="cad under" src="https://github.com/user-attachments/assets/53e77140-524b-4c8e-9a6c-f3a063df4322" />
-
-*Figure 3: Underside view of the platform showing the servo mounting location.*
-
-<img width="612" height="816" alt="front_view" src="https://github.com/user-attachments/assets/4c193596-5a14-476a-819d-48836329af0b" />
-
-*Figure 4: Front view of full system built with all componets.*
-
-<img width="612" height="816" alt="side_view" src="https://github.com/user-attachments/assets/ea08fe0b-8f86-4ac6-9796-d814117e949f" />
-
-*Figure 5: Side view of full system built with all componets.*
-
-Figure 4 and Figure 5 show the full system built with all of the required components to be referenced when building and assembling the system. The mechanical design files of required components are available in the [hardware directory](hardware/), including the SolidWorks files, STL files for the arm, bracket and legs, and laser-cutting files for the wooden components.
+Figure 3a and 3b show the full system built with all of the required components to be referenced when building and assembling the system. The mechanical design files of required components are available in the [hardware directory](hardware/), including the SolidWorks files, STL files for the arm, bracket and legs, and laser-cutting files for the wooden components.
 
 ### Wiring & Servo Control
 The following connections were used in to create this system. The servo signal uses physical header pin 32 (GPIO.BOARD numbering), and the Jetson and external servo supply share a common ground.
@@ -132,10 +152,10 @@ The following connections were used in to create this system. The servo signal u
 | Battery pack negative | L298N GND and common ground |
 | USB webcam | Jetson USB port |
 
+<p align="center">
 <img width="745" height="470" alt="wiring" src="https://github.com/user-attachments/assets/2823c12d-5c00-4ef4-8a85-dafa661f977c" />
-
-*Figure 6: Close-up image of wiring connections.*
-
+<p align="center">Figure 4: Close-up image of wiring connections.</p>
+</p>
 Safety Note: Disconnect both power supplies before changing wiring. Do not connect the external 5 V supply to the Jetson's GPIO or power pins. Verify the servo accepts the Jetson's 3.3 V PWM signal, and configure pin 32 for hardware PWM. Keep hands clear of the arm during operation.
 *Bill of materials (Jetson Orin Nano kit parts plus any additional hardware), photos of the robot or setup, wiring notes, and CAD/3D-print files or links.*
 
