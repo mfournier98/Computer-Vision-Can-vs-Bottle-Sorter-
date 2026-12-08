@@ -418,10 +418,7 @@ The system continuously repeats this process while displaying classification res
    ```
 
 
-## Technical Approach - DM
-   
-   *Your report: model choice, dataset (source, size, labeling, splits), training procedure, edge deployment and optimization (e.g., TensorRT, FP16), control or navigation logic, key design decisions and alternatives you tried.*
-
+## Technical Approach
 ### Model
 Instead of building a neural network from scratch, we started with ResNet-18, a well-known convolutional neural network (CNN) that has already been trained on millions of everyday images. A CNN is the standard type of network for image recognition: it learns to pick out simple features like edges and shine first, then combines them into shapes and whole objects. We retrained ResNet-18's final layer so it only has to answer one question: is this a metal can or a plastic bottle? This works much better with a small dataset like ours, and the model is small enough to run on the Jetson Nano. Since our ramp only delivers one item at a time to the same spot, the model just has to identify the item, not find it in the image.
 
