@@ -8,7 +8,7 @@ AI-Powered Recycling Sorter: An automated recycling system that uses computer vi
 
 
 ## Credit Line & Team
-Developed by Maeve MacAuley, Matthew Fournier, and Darrian Michalides as the final project for
+Developed by Maeve MacAuley, Matthew Fournier, Darrian Michalides, and Abdullah-Al Muin as the final project for
 ME/EE 5990: Edge AI and Robotics, University of Vermont, Fall 2026.
 Instructor: Dr. Alireza Fath.
 
@@ -17,6 +17,7 @@ Instructor: Dr. Alireza Fath.
 | Maeve MacAuley | Mechanical Lead | Hardware integration and model training |
 | Matthew Fournier | System Lead | Mechanical design and model creation |
 | Darrian Michalides | Model Lead | Model creation and model training |
+| Abdullah-Al Muin | - | - |
 
 ## Table of Contents
 
