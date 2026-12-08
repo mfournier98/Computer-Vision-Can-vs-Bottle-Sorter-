@@ -2,13 +2,12 @@
 # ME/EE 5990 - Edge AI and Robotics
 # University of Vermont, Fall 2026
 
-# Tested system environment:
-# NVIDIA Jetson Orin Nano
-# JetPack 7.2.1-b49
-# Jetson Linux 39.2.1
-# Ubuntu 24.04.5 LTS
+# System environment:
+# JetPack 7.2.1
+# Jetson Linux (L4T) 39.2.1
+# Ubuntu 24.04 LTS
 # Python 3.12.3
-# CUDA Toolkit 13.2.86
+# CUDA 13.2
 
 # Python dependencies
 numpy==1.26.4
@@ -17,9 +16,9 @@ ipython==9.17.1
 jupyterlab==4.6.3
 ipykernel==7.3.0
 
-# Platform-specific dependencies installed separately:
+# Platform-specific dependencies (installed separately)
 # torch==2.14.1+cu130
 # torchvision==0.29.2+cu132
 # OpenCV==4.15.0-dev
 
-# See README.md for platform-specific installation instructions.
+# Refer to the README for platform-specific installation instructions.
