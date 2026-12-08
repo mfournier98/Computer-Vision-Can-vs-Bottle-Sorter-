@@ -545,9 +545,7 @@ The primary goals established during Milestone 1 were to develop a model capable
 
 Overall, the final recycling sorting system successfully achieved the primary objectives established in Milestone 1. The project demonstrated that a relatively low-cost robotic system could use edge AI to identify and sort recyclable materials in real time. The model's ability to classify previously unseen bottles, achieve an average inference time of 27.7 milliseconds, and successfully integrate with the mechanical sorting assembly demonstrates the effectiveness of combining computer vision, deep neural networks, and autonomous robotics in a practical recycling application. While additional experimental testing would be necessary to evaluate the system's performance across a wider range of objects and operating conditions, the final prototype successfully demonstrated the feasibility of the proposed recycling sorting system.
 
-## Limitations, Ethics & Future Work  - MM
-
-*Known failure cases, dataset bias, privacy or safety considerations (Module 3), and what you would do next.*
+## Limitations, Ethics & Future Work
 ### Current Limitations
 - Limited object classes: The model was designed to distinguish aluminum cans from plastic bottles rather than identify all recyclable materials. Preliminary testing showed that a glass bottle could be incorrectly classified as plastic because of its similar shape. A confidence threshold alone cannot guarantee rejection of unknown objects.
 - Controlled operating conditions: The current system is designed for individual items placed on a fixed platform. Changes in lighting, shadows, glare, camera position, overlapping objects or unfamiliar packaging may affect classification and sorting performance.
@@ -571,9 +569,7 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 - Refine the platform angle, arm geometry and servo timing to reduce jams and improve consistency. Add an exit sensor or feedback mechanism to confirm an item has cleared the platform.
 - Add physical guarding, an emergency stop and a safe response to unknown objects or mechanical faults.
 
-## Repository Structure - MM
-
-*A short folder tree explaining what lives where.*
+## Repository Structure
 
 ```text
 .
@@ -581,6 +577,7 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 │   ├── bottle_classifier_colab.ipynb
 │   ├── capture.py
 │   ├── captures.zip
+│   ├── colab_training_flowchart.md
 │   ├── meta.json
 │   ├── model_best.pt
 │   └── recycling_sorter.ipynb
@@ -606,27 +603,25 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 └── requirements.txt
 ```
 
-- `code/` — Model training, image collection, trained model weights, and system operation files.
-  - `bottle_classifier_colab.ipynb` — Model training and evaluation notebook.
-  - `capture.py` — Script for collecting images.
-  - `captures.zip` — Compressed archive of captured images.
-  - `meta.json` — Model metadata, class labels, and preprocessing parameters.
-  - `model_best.pt` — Trained ResNet-18 model weights.
-  - `recycling_sorter.ipynb` — Main notebook for real-time classification, calibration, servo control, and automated sorting.
-- `hardware/` — Mechanical design and fabrication files.
+- [`code/`](code/) — Model training, image collection, trained model weights, and system operation files.
+  - [`bottle_classifier_colab.ipynb`](code/bottle_classifier_colab.ipynb) — Model training and evaluation notebook.
+  - [`capture.py`](code/capture.py) — Python script for collecting images.
+  - [`captures.zip`](code/captures.zip) — Compressed archive of captured images.
+  - [`colab_training_flowchart.md`](code/colab_training_flowchart.md) — Flowchart documenting the AI-assisted model training code and its workflow.
+  - [`meta.json`](code/meta.json) — Model metadata, class labels, and preprocessing parameters.
+  - [`model_best.pt`](code/model_best.pt) — Trained ResNet-18 model weights.
+  - [`recycling_sorter.ipynb`](code/recycling_sorter.ipynb) — Main notebook for real-time classification, calibration, servo control, and automated sorting.
+- [`hardware/`](hardware/) — Mechanical design and fabrication files.
   - `.dwg` files — Designs for laser-cutting the wooden components.
   - `.SLDPRT` files — Original editable SolidWorks part models.
   - `.STL` files — Exported models for 3D printing.
-  - `README.md` — Additional hardware documentation.
-- `.gitignore` — Excludes temporary files, virtual environments, and generated outputs from version control.
-- `LICENSE` — Open-source licensing terms.
+  - [`README.md`](hardware/README.md) — Additional hardware documentation.
+- [`.gitignore`](.gitignore) — Excludes temporary files, virtual environments, and generated outputs from version control.
+- [`LICENSE`](LICENSE) — Open-source licensing terms.
 - `README.md` — Main project documentation.
-- `requirements.txt` — Python dependencies and tested library versions.
+- [`requirements.txt`](requirements.txt) — Python dependencies and tested library versions.
 
-## Acknowledgments & References - DM
-
-*Credit for third-party code, pretrained models, datasets, tutorials, and NVIDIA Teaching Kit materials you built on. Link papers and repositories you used.*
-
+## Acknowledgments & References
 [1] A. Fath, *Jetson Course Environment: Clean Installation and Class Deployment*, ver. 3. ME/EE 5990: Edge AI and Robotics, University of Vermont, Burlington, VT, USA, Fall 2026. Course instructional material.
 
 [2] A. Fath, *NVIDIA Jetson Orin Nano: Headless Lab Setup Guide — WiFi Hotspot, Virtual Environment, and Auto JupyterLab*. ME 5990: Edge AI and Robotics, University of Vermont, Burlington, VT, USA, Fall 2026. Course instructional material.
@@ -634,11 +629,14 @@ From a mechanical safety standpoint, the servo-driven arm creates potential pinc
 [3] NVIDIA Corporation, "Quick Start Guide," *Jetson Orin Nano Developer Kit User Guide*, JetPack 7.2.1. [Online]. Available: [NVIDIA Jetson Orin Nano Quick Start Guide](https://docs.nvidia.com/jetson/orin-nano-devkit/user-guide/latest/quick_start.html). Accessed: Dec. 3, 2026.
 
 <a id="ref1"></a>[1] OECD (2022). *Global Plastics Outlook: Economic Drivers, Environmental Impacts and Policy Options.* OECD Publishing, Paris. https://doi.org/10.1787/de747aef-en  
+
 <a id="ref2"></a>[2] Ellen MacArthur Foundation. *Artificial intelligence for recycling: AMP Robotics* (circular economy case study). https://ellenmacarthurfoundation.org/circular-examples/artificial-intelligence-for-recycling-amp-robotics  
+
 <a id="ref3"></a>[3] Yang, M. & Thung, G. (2016). *Classification of Trash for Recyclability Status.* Stanford CS229 Project Report. https://cs229.stanford.edu/proj2016/report/ThungYang-ClassificationOfTrashForRecyclabilityStatus-report.pdf  
+
 <a id="ref4"></a>[4] Mao, W.-L., Chen, W.-C., Wang, C.-T. & Lin, Y.-H. (2021). Recycling waste classification using optimized convolutional neural network. *Resources, Conservation and Recycling*, 164, 105132. https://doi.org/10.1016/j.resconrec.2020.105132
 
-## AI-Use Disclosure - DM
+## AI-Use Disclosure
 
 From the start, our team planned to train a convolutional neural network (CNN) in Google Colab to tell aluminum cans from plastic bottles. Claude (Anthropic) helped bridge the gap between that plan and a working model by writing large sections of the code in our Colab notebook (bottle_classifier_colab.ipynb), including:
 
@@ -654,8 +652,7 @@ As required since Milestone 2, we made a flowchart of this AI-assisted code to s
 
 Claude and ChatGPT were used for general troubleshooting throughout the entire project, both for debugging code and for fixing general bugs on the Jetson. AI also lightly assisted with formatting and writing this report.
 
-## License - MM
-*Name of the license, with a LICENSE file in the repository root.*
+## License
 
 The project code is released under the MIT License. This license permits use, modification and redistribution of the code, provided the original copyright and license notices are retained. The software is provided as-is, without warranty.
 
